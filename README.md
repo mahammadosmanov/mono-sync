@@ -4,17 +4,16 @@ Mono Sync is a Windows and macOS app for sharing one keyboard and mouse across c
 
 The Windows x64 host and Apple Silicon Mac client use the same TLS-protected Deskflow peer connection. Receivers either accept each file into a default folder, choose a location, or turn on automatic acceptance. Senders can drag files onto the window. Mono Sync verifies size and SHA-256, writes to a private temporary file, and never overwrites an existing file; a name clash gets a `(2)`, `(3)`, … suffix. Folders, resume, and automatic file opening are not supported.
 
-## Show the other computer's screen
+## One monitor, two computers
 
-File > Show other computer's screen (Ctrl+M, also in the tray menu) shows the other computer's desktop full screen over the network. Mono Sync starts [Moonlight](https://github.com/moonlight-stream/moonlight-qt) as a separate program; the other computer must run [Sunshine](https://docs.lizardbyte.dev/projects/sunshine/latest/md_docs_2getting__started.html). No Moonlight or Sunshine code is included in Mono Sync.
+Connect both computers to the same monitor (HDMI, DisplayPort, ...). File > Switch monitor to other computer (Ctrl+M, also in the tray menu) runs a command that you choose, which changes the monitor input. Set it on each computer with File > Set monitor switch command….
 
-One-time setup:
+The monitor must accept DDC/CI input switching, and the tool is not included. Examples; input codes depend on the monitor:
 
-1. On the Mac, install Sunshine (`brew tap LizardByte/homebrew` and `brew install sunshine`, or the DMG), start it, and grant screen recording access. Sunshine on macOS is experimental and needs macOS 14.2 or later.
-2. On Windows, install Moonlight and pair it with the Mac once.
-3. In Mono Sync, select the menu item. The first time, choose `Moonlight.exe` if Mono Sync cannot find it, and type the Mac's name or IP address as paired in Moonlight.
+- Apple Silicon Mac with [m1ddc](https://github.com/waydabber/m1ddc): `/opt/homebrew/bin/m1ddc set input 17`. Some LG monitors need `set input-alt` instead.
+- Windows: any command-line DDC/CI tool that your monitor accepts.
 
-Mono Sync streams Sunshine's `Desktop` app with `--display-mode fullscreen`. To change the saved Moonlight path or host, remove `gui/moonlightPath` or `gui/screenViewHost` from the Mono Sync settings.
+To switch automatically when the cursor leaves a computer, put the same command in the exit command setting.
 
 ## Build
 
