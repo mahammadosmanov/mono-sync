@@ -15,6 +15,7 @@
 #include "gui/Diagnostic.h"
 #include "gui/MainWindow.h"
 #include "gui/Messages.h"
+#include "gui/MonoTheme.h"
 #include "gui/StyleUtils.h"
 
 #include <QApplication>
@@ -134,9 +135,8 @@ int main(int argc, char *argv[])
     return s_exitDuplicate;
   }
 
-  if (!deskflow::platform::isMac() && qEnvironmentVariable("XDG_CURRENT_DESKTOP") != QLatin1String("KDE")) {
-    QApplication::setStyle("fusion");
-  }
+  // Mono Sync look: always dark. Apply before updateIconTheme() so it picks the dark icons.
+  deskflow::gui::theme::apply(app);
 
   // Sets the fallback icon path and fallback theme
   updateIconTheme();

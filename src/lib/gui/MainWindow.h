@@ -46,6 +46,7 @@ class OutgoingFileWorker;
 class DeskflowApplication;
 class LogDock;
 class StatusBar;
+class HeroBanner;
 class TransferPanel;
 
 namespace Ui {
@@ -135,6 +136,7 @@ private:
 
   void coreModeToggled(bool checked);
   void updateModeControls();
+  void updateGuide();
   void updateModeControlLabels();
   std::unique_ptr<Ui::MainWindow> ui;
 
@@ -291,6 +293,8 @@ private:
   QHash<QString, bool> m_fileTransferFastPeers;
   QThread *m_fileWorkerThread = nullptr;
   OutgoingFileWorker *m_fileWorker = nullptr;
+  HeroBanner *m_heroBanner = nullptr;
+  QLabel *m_guide = nullptr;
   TransferPanel *m_transferPanel = nullptr;
   QLabel *m_dropOverlay = nullptr;
   bool m_offerPending = false;

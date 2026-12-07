@@ -12,6 +12,7 @@
 
 #include "Diagnostic.h"
 #include "OutgoingFileWorker.h"
+#include "MonoTheme.h"
 #include "StyleUtils.h"
 
 #include "dialogs/AboutDialog.h"
@@ -34,6 +35,7 @@
 #include "gui/ipc/DaemonIpcClient.h"
 #include "gui/widgets/LogDock.h"
 #include "net/FingerprintDatabase.h"
+#include "widgets/HeroBanner.h"
 #include "widgets/StatusBar.h"
 #include "widgets/TransferPanel.h"
 
@@ -201,6 +203,10 @@ MainWindow::MainWindow()
   m_actionForgetTrusted = new QAction(this);
   m_actionForgetTrusted->setEnabled(!Settings::value(Settings::Gui::FileAutoAcceptPeers).toStringList().isEmpty());
   setAcceptDrops(true);
+
+  m_guide = deskflow::gui::theme::polishMainWindow(this);
+  m_heroBanner = new HeroBanner(this);
+  static_cast<QBoxLayout *>(ui->topLevelWidget->layout())->insertWidget(0, m_heroBanner);
 
   m_transferPanel = new TransferPanel(this);
   ui->topLevelWidget->layout()->addWidget(m_transferPanel);
@@ -872,7 +878,7 @@ void MainWindow::updateModeControls()
 
   ui->serverOptions->setVisible(isServer);
   ui->clientOptions->setVisible(isClient);
-  ui->lblNoMode->setVisible(!isServer && !isClient);
+  ui->lblNoMode->setVisible(false); // the guide label explains the first step
   ui->btnCopyAddress->setVisible(isServer);
   ui->btnTestConnection->setVisible(isClient);
   ui->btnUseLastServer->setVisible(isClient);
@@ -897,6 +903,37 @@ void MainWindow::updateModeControls()
 
   if (isServer || isClient)
     updateModeControlLabels();
+  updateGuide();
+}
+
+void MainWindow::updateGuide()
+{
+  using deskflow::gui::theme::setGuide;
+  using deskflow::gui::theme::setRunning;
+  const auto connection = m_coreProcess.connectionState();
+  const auto process = m_coreProcess.processState();
+  const auto mode = m_coreProcess.mode();
+  const bool isServer = mode == CoreMode::Server;
+  const bool isClient = mode == CoreMode::Client;
+  const bool running = process == ProcessState::Started || process == ProcessState::Starting ||
+                       process == ProcessState::RetryPending;
+  setRunning(ui->btnToggleCore, running);
+
+  if (!isServer && !isClient) {
+    setGuide(m_guide, tr("Step 1: Choose what this computer does. Pick the first card if this computer has the keyboard and mouse."), "todo");
+  } else if (!running && isServer) {
+    setGuide(m_guide, tr("Step 2: Press Start. Then open Mono Sync on the other computer and connect to the address shown above."), "todo");
+  } else if (!running && isClient && ui->lineHostname->text().trimmed().isEmpty()) {
+    setGuide(m_guide, tr("Step 2: Type the name or address of the computer that has the keyboard and mouse."), "todo");
+  } else if (!running) {
+    setGuide(m_guide, tr("Ready. Press Connect."), "todo");
+  } else if (connection == ConnectionState::Connected) {
+    setGuide(m_guide, tr("Linked. Move the mouse past the screen edge to cross to the other computer."), "ok");
+  } else if (connection == ConnectionState::Listening) {
+    setGuide(m_guide, tr("Waiting for the other computer. Connect to this one from there."), "wait");
+  } else {
+    setGuide(m_guide, tr("Connecting..."), "wait");
+  }
 }
 
 void MainWindow::updateModeControlLabels()
@@ -1316,6 +1353,7 @@ void MainWindow::updateStatus()
     ui->btnEditName->setVisible(process == Stopped);
   }
   m_statusBar->setStatus(connection, process, isServer);
+  updateGuide();
 }
 
 void MainWindow::coreProcessStateChanged(ProcessState state)
@@ -1361,6 +1399,8 @@ void MainWindow::coreProcessStateChanged(ProcessState state)
 void MainWindow::coreConnectionStateChanged(ConnectionState state)
 {
   qDebug() << "core connection state changed:" << static_cast<int>(state);
+  m_heroBanner->setState(state);
+  updateGuide();
 
   if (state == ConnectionState::Connected && m_coreProcess.mode() == CoreMode::Client) {
     const auto remoteHost = Settings::value(Settings::Client::RemoteHost).toString().trimmed();
@@ -1693,6 +1733,7 @@ void MainWindow::toggleCanRunCore(bool enableButtons)
 void MainWindow::remoteHostChanged(const QString &newRemoteHost)
 {
   m_coreProcess.setAddress(newRemoteHost);
+  updateGuide();
   toggleCanRunCore(!newRemoteHost.isEmpty() && ui->rbModeClient->isChecked());
   ui->btnTestConnection->setEnabled(!newRemoteHost.trimmed().isEmpty() && !m_connectionProbeActive);
   ui->btnUseLastServer->setEnabled(
