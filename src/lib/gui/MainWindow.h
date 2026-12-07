@@ -46,6 +46,7 @@ class OutgoingFileWorker;
 class DeskflowApplication;
 class LogDock;
 class StatusBar;
+class HeroBanner;
 class TransferPanel;
 
 namespace Ui {
@@ -135,6 +136,7 @@ private:
 
   void coreModeToggled(bool checked);
   void updateModeControls();
+  void updateGuide();
   void updateModeControlLabels();
   std::unique_ptr<Ui::MainWindow> ui;
 
@@ -180,7 +182,8 @@ private:
   void showHelpViewer() const;
   void startFileWorker();
   void sendFile();
-  void showRemoteScreen();
+  void switchMonitor();
+  void editMonitorCommand();
   QString pickSendPeer(bool fromOutside = false);
   bool isPeerReadyForFile(const QString &peer) const;
   void queueFilesToSend(const QStringList &paths, bool fromOutside = false);
@@ -273,7 +276,8 @@ private:
   QAction *m_actionShowHelp = nullptr;
   QAction *m_actionCheckUpdates = nullptr;
   QAction *m_actionSendFile = nullptr;
-  QAction *m_actionRemoteScreen = nullptr;
+  QAction *m_actionSwitchMonitor = nullptr;
+  QAction *m_actionMonitorCommand = nullptr;
   QAction *m_actionReceiveFolder = nullptr;
   QAction *m_actionAutoAccept = nullptr;
   QAction *m_actionForgetTrusted = nullptr;
@@ -289,6 +293,8 @@ private:
   QHash<QString, bool> m_fileTransferFastPeers;
   QThread *m_fileWorkerThread = nullptr;
   OutgoingFileWorker *m_fileWorker = nullptr;
+  HeroBanner *m_heroBanner = nullptr;
+  QLabel *m_guide = nullptr;
   TransferPanel *m_transferPanel = nullptr;
   QLabel *m_dropOverlay = nullptr;
   bool m_offerPending = false;

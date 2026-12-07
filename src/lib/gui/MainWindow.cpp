@@ -12,6 +12,7 @@
 
 #include "Diagnostic.h"
 #include "OutgoingFileWorker.h"
+#include "MonoTheme.h"
 #include "StyleUtils.h"
 
 #include "dialogs/AboutDialog.h"
@@ -34,6 +35,7 @@
 #include "gui/ipc/DaemonIpcClient.h"
 #include "gui/widgets/LogDock.h"
 #include "net/FingerprintDatabase.h"
+#include "widgets/HeroBanner.h"
 #include "widgets/StatusBar.h"
 #include "widgets/TransferPanel.h"
 
@@ -60,10 +62,9 @@
 #include <QMenu>
 #include <QMenuBar>
 #include <QMessageBox>
-#include <QProcess>
-#include <QStandardPaths>
 #include <QProgressDialog>
 #include <QNetworkAccessManager>
+#include <QProcess>
 #include <QNetworkInterface>
 #include <QPushButton>
 #include <QRegularExpression>
@@ -193,7 +194,8 @@ MainWindow::MainWindow()
   m_actionCheckUpdates->setIcon(QIcon::fromTheme(QStringLiteral("software-updates-release")));
   m_actionCheckUpdates->setMenuRole(QAction::NoRole);
 
-  m_actionRemoteScreen = new QAction(this);
+  m_actionSwitchMonitor = new QAction(this);
+  m_actionMonitorCommand = new QAction(this);
   m_actionReceiveFolder = new QAction(this);
   m_actionAutoAccept = new QAction(this);
   m_actionAutoAccept->setCheckable(true);
@@ -201,6 +203,10 @@ MainWindow::MainWindow()
   m_actionForgetTrusted = new QAction(this);
   m_actionForgetTrusted->setEnabled(!Settings::value(Settings::Gui::FileAutoAcceptPeers).toStringList().isEmpty());
   setAcceptDrops(true);
+
+  m_guide = deskflow::gui::theme::polishMainWindow(this);
+  m_heroBanner = new HeroBanner(this);
+  static_cast<QBoxLayout *>(ui->topLevelWidget->layout())->insertWidget(0, m_heroBanner);
 
   m_transferPanel = new TransferPanel(this);
   ui->topLevelWidget->layout()->addWidget(m_transferPanel);
@@ -402,7 +408,8 @@ void MainWindow::connectSlots()
     m_actionForgetTrusted->setEnabled(false);
   });
   connect(m_actionSendFile, &QAction::triggered, this, &MainWindow::sendFile);
-  connect(m_actionRemoteScreen, &QAction::triggered, this, &MainWindow::showRemoteScreen);
+  connect(m_actionSwitchMonitor, &QAction::triggered, this, &MainWindow::switchMonitor);
+  connect(m_actionMonitorCommand, &QAction::triggered, this, &MainWindow::editMonitorCommand);
   connect(&m_coreProcess, &CoreProcess::fileTransferMessageReceived, this, &MainWindow::handleFileTransferMessage);
   connect(&m_coreProcess, &CoreProcess::fileTransferIpcUnavailable, this,
           [this] { clearFileTransferAvailability(tr("The local core connection closed.")); });
@@ -871,7 +878,7 @@ void MainWindow::updateModeControls()
 
   ui->serverOptions->setVisible(isServer);
   ui->clientOptions->setVisible(isClient);
-  ui->lblNoMode->setVisible(!isServer && !isClient);
+  ui->lblNoMode->setVisible(false); // the guide label explains the first step
   ui->btnCopyAddress->setVisible(isServer);
   ui->btnTestConnection->setVisible(isClient);
   ui->btnUseLastServer->setVisible(isClient);
@@ -896,6 +903,37 @@ void MainWindow::updateModeControls()
 
   if (isServer || isClient)
     updateModeControlLabels();
+  updateGuide();
+}
+
+void MainWindow::updateGuide()
+{
+  using deskflow::gui::theme::setGuide;
+  using deskflow::gui::theme::setRunning;
+  const auto connection = m_coreProcess.connectionState();
+  const auto process = m_coreProcess.processState();
+  const auto mode = m_coreProcess.mode();
+  const bool isServer = mode == CoreMode::Server;
+  const bool isClient = mode == CoreMode::Client;
+  const bool running = process == ProcessState::Started || process == ProcessState::Starting ||
+                       process == ProcessState::RetryPending;
+  setRunning(ui->btnToggleCore, running);
+
+  if (!isServer && !isClient) {
+    setGuide(m_guide, tr("Step 1: Choose what this computer does. Pick the first card if this computer has the keyboard and mouse."), "todo");
+  } else if (!running && isServer) {
+    setGuide(m_guide, tr("Step 2: Press Start. Then open Mono Sync on the other computer and connect to the address shown above."), "todo");
+  } else if (!running && isClient && ui->lineHostname->text().trimmed().isEmpty()) {
+    setGuide(m_guide, tr("Step 2: Type the name or address of the computer that has the keyboard and mouse."), "todo");
+  } else if (!running) {
+    setGuide(m_guide, tr("Ready. Press Connect."), "todo");
+  } else if (connection == ConnectionState::Connected) {
+    setGuide(m_guide, tr("Linked. Move the mouse past the screen edge to cross to the other computer."), "ok");
+  } else if (connection == ConnectionState::Listening) {
+    setGuide(m_guide, tr("Waiting for the other computer. Connect to this one from there."), "wait");
+  } else {
+    setGuide(m_guide, tr("Connecting..."), "wait");
+  }
 }
 
 void MainWindow::updateModeControlLabels()
@@ -1013,7 +1051,8 @@ void MainWindow::createMenuBar()
   m_menuFile->addAction(m_actionAutoAccept);
   m_menuFile->addAction(m_actionForgetTrusted);
   m_menuFile->addSeparator();
-  m_menuFile->addAction(m_actionRemoteScreen);
+  m_menuFile->addAction(m_actionSwitchMonitor);
+  m_menuFile->addAction(m_actionMonitorCommand);
   m_menuFile->addSeparator();
   m_menuFile->addAction(m_actionStartCore);
   m_menuFile->addAction(m_actionRestartCore);
@@ -1041,7 +1080,7 @@ void MainWindow::createMenuBar()
 void MainWindow::setupTrayIcon()
 {
   auto trayMenu = new QMenu(this);
-  trayMenu->addActions({m_actionStartCore, m_actionRestartCore, m_actionStopCore, m_actionSendFile, m_actionRemoteScreen, m_actionMinimize,
+  trayMenu->addActions({m_actionStartCore, m_actionRestartCore, m_actionStopCore, m_actionSendFile, m_actionSwitchMonitor, m_actionMinimize,
                         m_actionRestore, m_actionTrayQuit});
   trayMenu->insertSeparator(m_actionSendFile);
   trayMenu->insertSeparator(m_actionMinimize);
@@ -1314,6 +1353,7 @@ void MainWindow::updateStatus()
     ui->btnEditName->setVisible(process == Stopped);
   }
   m_statusBar->setStatus(connection, process, isServer);
+  updateGuide();
 }
 
 void MainWindow::coreProcessStateChanged(ProcessState state)
@@ -1359,6 +1399,8 @@ void MainWindow::coreProcessStateChanged(ProcessState state)
 void MainWindow::coreConnectionStateChanged(ConnectionState state)
 {
   qDebug() << "core connection state changed:" << static_cast<int>(state);
+  m_heroBanner->setState(state);
+  updateGuide();
 
   if (state == ConnectionState::Connected && m_coreProcess.mode() == CoreMode::Client) {
     const auto remoteHost = Settings::value(Settings::Client::RemoteHost).toString().trimmed();
@@ -1487,8 +1529,9 @@ void MainWindow::updateText()
   m_actionAutoAccept->setText(tr("Accept files automatically"));
   m_actionForgetTrusted->setText(tr("Forget trusted senders"));
   m_actionSendFile->setText(tr("Send a file…"));
-  m_actionRemoteScreen->setText(tr("Show other computer's screen"));
-  m_actionRemoteScreen->setShortcut(QKeySequence(tr("Ctrl+M")));
+  m_actionSwitchMonitor->setText(tr("Switch monitor to other computer"));
+  m_actionSwitchMonitor->setShortcut(QKeySequence(tr("Ctrl+M")));
+  m_actionMonitorCommand->setText(tr("Set monitor switch command…"));
   m_actionSendFile->setEnabled(false);
 
   //: start / restart core shortcut
@@ -1690,6 +1733,7 @@ void MainWindow::toggleCanRunCore(bool enableButtons)
 void MainWindow::remoteHostChanged(const QString &newRemoteHost)
 {
   m_coreProcess.setAddress(newRemoteHost);
+  updateGuide();
   toggleCanRunCore(!newRemoteHost.isEmpty() && ui->rbModeClient->isChecked());
   ui->btnTestConnection->setEnabled(!newRemoteHost.trimmed().isEmpty() && !m_connectionProbeActive);
   ui->btnUseLastServer->setEnabled(
@@ -1938,40 +1982,47 @@ void MainWindow::startFileWorker()
   m_fileWorkerThread->start();
 }
 
-// Opens the other computer's desktop full screen through Moonlight (client) and Sunshine (host, set up and
-// paired by the user once). Moonlight runs as a separate program; no Moonlight or Sunshine code is linked.
-void MainWindow::showRemoteScreen()
+// For two computers cabled to one monitor: runs the user's command that changes the monitor input
+// (for example a DDC/CI tool). Each computer stores the command that selects the other computer's input.
+void MainWindow::switchMonitor()
 {
-  auto moonlight = Settings::value(Settings::Gui::MoonlightPath).toString();
-  if (moonlight.isEmpty() || !QFileInfo::exists(moonlight)) {
-    moonlight = QStandardPaths::findExecutable(QStringLiteral("Moonlight"));
-    if (moonlight.isEmpty())
-      moonlight = QFileDialog::getOpenFileName(this, tr("Find the Moonlight program"));
-    if (moonlight.isEmpty())
-      return;
-    Settings::setValue(Settings::Gui::MoonlightPath, moonlight);
+  auto command = Settings::value(Settings::Gui::MonitorSwitchCommand).toString();
+  if (command.isEmpty()) {
+    editMonitorCommand();
+    return; // saving the command must not switch the screen away by surprise
   }
 
-  auto host = Settings::value(Settings::Gui::ScreenViewHost).toString();
-  if (host.isEmpty()) {
-    bool ok = false;
-    host = QInputDialog::getText(
-               this, tr("Show other computer's screen"),
-               tr("Name or IP address of the computer that runs Sunshine (as paired in Moonlight):"),
-               QLineEdit::Normal, {}, &ok
-    )
-               .trimmed();
-    if (!ok || host.isEmpty())
+  auto args = QProcess::splitCommand(command);
+  const auto program = args.isEmpty() ? QString() : args.takeFirst();
+  auto *process = new QProcess(this);
+  connect(process, &QProcess::errorOccurred, this, [this, process, program](QProcess::ProcessError error) {
+    if (error != QProcess::FailedToStart)
       return;
-    Settings::setValue(Settings::Gui::ScreenViewHost, host);
-  }
+    process->deleteLater();
+    QMessageBox::warning(this, m_actionSwitchMonitor->text(), tr("Mono Sync could not start %1.").arg(program));
+  });
+  connect(process, &QProcess::finished, this, [this, process](int exitCode, QProcess::ExitStatus status) {
+    process->deleteLater();
+    if (status != QProcess::NormalExit || exitCode != 0) {
+      const auto output = QString::fromLocal8Bit(process->readAll()).trimmed();
+      QMessageBox::warning(this, m_actionSwitchMonitor->text(), tr("The monitor switch command failed.\n%1").arg(output));
+    }
+  });
+  process->setProcessChannelMode(QProcess::MergedChannels);
+  process->start(program, args);
+}
 
-  const QStringList args{QStringLiteral("stream"), host, QStringLiteral("Desktop"), QStringLiteral("--display-mode"),
-                         QStringLiteral("fullscreen")};
-  if (!QProcess::startDetached(moonlight, args)) {
-    Settings::setValue(Settings::Gui::MoonlightPath); // ask again next time
-    QMessageBox::warning(this, tr("Show other computer's screen"), tr("Mono Sync could not start %1.").arg(moonlight));
-  }
+void MainWindow::editMonitorCommand()
+{
+  bool ok = false;
+  const auto command = QInputDialog::getText(
+      this, tr("Monitor switch command"),
+      tr("Command that switches the monitor to the other computer's input.\n"
+         "Use the full path of the program, in quotes if it contains spaces."),
+      QLineEdit::Normal, Settings::value(Settings::Gui::MonitorSwitchCommand).toString(), &ok
+  );
+  if (ok)
+    Settings::setValue(Settings::Gui::MonitorSwitchCommand, command.trimmed());
 }
 
 void MainWindow::sendFile()
