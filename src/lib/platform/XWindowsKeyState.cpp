@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2003 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -17,7 +17,7 @@
 #include "platform/XWindowsKeyState.h"
 
 #include "base/Log.h"
-#include "deskflow/AppUtil.h"
+#include "monosync/AppUtil.h"
 #include "platform/XDGKeyUtil.h"
 
 #include <X11/X.h>
@@ -44,7 +44,7 @@ XWindowsKeyState::XWindowsKeyState(Display *display, bool useXKB, IEventQueue *e
   init(useXKB);
 }
 
-XWindowsKeyState::XWindowsKeyState(Display *display, bool useXKB, IEventQueue *events, deskflow::KeyMap &keyMap)
+XWindowsKeyState::XWindowsKeyState(Display *display, bool useXKB, IEventQueue *events, monosync::KeyMap &keyMap)
     : KeyState(
           events, keyMap, AppUtil::instance().getKeyboardLayoutList(),
           Settings::value(Settings::Client::LanguageSync).toBool()
@@ -202,10 +202,10 @@ void XWindowsKeyState::pollPressedKeys(KeyButtonSet &pressedKeys) const
   }
 }
 
-void XWindowsKeyState::getKeyMap(deskflow::KeyMap &keyMap)
+void XWindowsKeyState::getKeyMap(monosync::KeyMap &keyMap)
 {
   // get autorepeat info.  we must use the global_auto_repeat told to
-  // us because it may have modified by deskflow.
+  // us because it may have modified by monosync.
   int oldGlobalAutoRepeat = m_keyboardState.global_auto_repeat;
   XGetKeyboardControl(m_display, &m_keyboardState);
   m_keyboardState.global_auto_repeat = oldGlobalAutoRepeat;
@@ -329,7 +329,7 @@ void XWindowsKeyState::fakeKey(const Keystroke &keystroke)
   XFlush(m_display);
 }
 
-void XWindowsKeyState::updateKeysymMap(deskflow::KeyMap &keyMap)
+void XWindowsKeyState::updateKeysymMap(monosync::KeyMap &keyMap)
 {
   // there are up to 4 keysyms per keycode
   static const int maxKeysyms = 4;
@@ -418,7 +418,7 @@ void XWindowsKeyState::updateKeysymMap(deskflow::KeyMap &keyMap)
   }
 
   // add entries for each keycode
-  deskflow::KeyMap::KeyItem item;
+  monosync::KeyMap::KeyItem item;
   for (int i = 0; i < numKeycodes; ++i) {
     KeySym *keysyms = allKeysyms + maxKeysyms * i;
     auto keycode = static_cast<KeyCode>(i + minKeycode);
@@ -511,7 +511,7 @@ void XWindowsKeyState::updateKeysymMap(deskflow::KeyMap &keyMap)
       item.m_lock = false;
       if (modifierButtons.contains(keycode)) {
         // get flags for modifier keys
-        deskflow::KeyMap::initModifierKey(item);
+        monosync::KeyMap::initModifierKey(item);
 
         // add mapping from X (unless we already have)
         if (item.m_generates != 0) {
@@ -557,7 +557,7 @@ void XWindowsKeyState::updateKeysymMap(deskflow::KeyMap &keyMap)
 }
 
 #if HAVE_XKB_EXTENSION
-void XWindowsKeyState::updateKeysymMapXKB(deskflow::KeyMap &keyMap)
+void XWindowsKeyState::updateKeysymMapXKB(monosync::KeyMap &keyMap)
 {
   static const XkbKTMapEntryRec defMapEntry = {
       True, // active
@@ -603,7 +603,7 @@ void XWindowsKeyState::updateKeysymMapXKB(deskflow::KeyMap &keyMap)
 
   // check every button.  on this pass we save all modifiers as native
   // X modifier masks.
-  deskflow::KeyMap::KeyItem item;
+  monosync::KeyMap::KeyItem item;
   for (int i = m_xkb->min_key_code; i <= m_xkb->max_key_code; ++i) {
     auto keycode = static_cast<KeyCode>(i);
     item.m_button = static_cast<KeyButton>(keycode);
@@ -774,7 +774,7 @@ void XWindowsKeyState::updateKeysymMapXKB(deskflow::KeyMap &keyMap)
     }
   }
 
-  // change all modifier masks to deskflow masks from X masks
+  // change all modifier masks to monosync masks from X masks
   keyMap.foreachKey(&XWindowsKeyState::remapKeyModifiers, this);
 
   // allow composition across groups
@@ -782,7 +782,7 @@ void XWindowsKeyState::updateKeysymMapXKB(deskflow::KeyMap &keyMap)
 }
 #endif
 
-void XWindowsKeyState::remapKeyModifiers(KeyID, int32_t group, deskflow::KeyMap::KeyItem &item, void *vself)
+void XWindowsKeyState::remapKeyModifiers(KeyID, int32_t group, monosync::KeyMap::KeyItem &item, void *vself)
 {
   const auto *self = static_cast<XWindowsKeyState *>(vself);
   item.m_required = self->mapModifiersFromX(XkbBuildCoreState(item.m_required, group));

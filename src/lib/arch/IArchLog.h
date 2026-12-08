@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -15,7 +15,7 @@
 //! Interface for architecture dependent logging
 /*!
 This interface defines the logging operations required by
-deskflow.  Each architecture must implement this interface.
+monosync.  Each architecture must implement this interface.
 */
 class IArchLog
 {

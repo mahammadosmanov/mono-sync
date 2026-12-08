@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -18,10 +18,10 @@
 #include "client/Client.h"
 #include "common/ExitCodes.h"
 #include "common/Settings.h"
-#include "deskflow/ClientApp.h"
-#include "deskflow/Clipboard.h"
-#include "deskflow/DisplayInvalidException.h"
-#include "deskflow/KeyMap.h"
+#include "monosync/ClientApp.h"
+#include "monosync/Clipboard.h"
+#include "monosync/DisplayInvalidException.h"
+#include "monosync/KeyMap.h"
 #include "mt/CondVar.h"
 #include "mt/Lock.h"
 #include "mt/Mutex.h"
@@ -54,9 +54,9 @@ __attribute__((used)) __attribute__((section("__CGPreLoginApp,__cgpreloginapp"))
 // This isn't in any Apple SDK that I know of as of yet.
 enum
 {
-  kDeskflowEventMouseScroll = 11,
-  kDeskflowMouseScrollAxisX = 'saxx',
-  kDeskflowMouseScrollAxisY = 'saxy'
+  kMonoSyncEventMouseScroll = 11,
+  kMonoSyncMouseScrollAxisX = 'saxx',
+  kMonoSyncMouseScrollAxisY = 'saxy'
 };
 
 static const double kCarbonLoopWaitTimeout = 10.0;
@@ -321,9 +321,9 @@ void OSXComputer::getCursorCenter(int32_t &x, int32_t &y) const
 
 uint32_t OSXComputer::registerHotKey(KeyID key, KeyModifierMask mask)
 {
-  // get mac virtual key and modifier mask matching deskflow key and mask
+  // get mac virtual key and modifier mask matching monosync key and mask
   uint32_t macKey, macMask;
-  if (!m_keyState->mapDeskflowHotKeyToMac(key, mask, macKey, macMask)) {
+  if (!m_keyState->mapMonoSyncHotKeyToMac(key, mask, macKey, macMask)) {
     LOG_DEBUG("could not map hotkey id=%04x mask=%04x", key, mask);
     return 0;
   }
@@ -359,7 +359,7 @@ uint32_t OSXComputer::registerHotKey(KeyID key, KeyModifierMask mask)
     m_oldHotKeyIDs.push_back(id);
     m_hotKeyToIDMap.erase(HotKeyItem(macKey, macMask));
     LOG_WARN(
-        "failed to register hotkey %s (id=%04x mask=%04x)", deskflow::KeyMap::formatKey(key, mask).c_str(), key, mask
+        "failed to register hotkey %s (id=%04x mask=%04x)", monosync::KeyMap::formatKey(key, mask).c_str(), key, mask
     );
     return 0;
   }
@@ -367,7 +367,7 @@ uint32_t OSXComputer::registerHotKey(KeyID key, KeyModifierMask mask)
   m_hotKeys.try_emplace(id, HotKeyItem(ref, macKey, macMask));
 
   LOG_DEBUG(
-      "registered hotkey %s (id=%04x mask=%04x) as id=%d", deskflow::KeyMap::formatKey(key, mask).c_str(), key, mask, id
+      "registered hotkey %s (id=%04x mask=%04x) as id=%d", monosync::KeyMap::formatKey(key, mask).c_str(), key, mask, id
   );
   return id;
 }
@@ -504,7 +504,7 @@ void OSXComputer::postMouseEvent(CGPoint &pos) const
 void OSXComputer::fakeMouseButton(ButtonID id, bool press)
 {
   // Buttons are indexed from one, but the button down array is indexed from zero
-  uint32_t index = mapDeskflowButtonToMac(id) - kButtonLeft;
+  uint32_t index = mapMonoSyncButtonToMac(id) - kButtonLeft;
   if (index >= NumButtonIDs) {
     return;
   }
@@ -814,7 +814,7 @@ void OSXComputer::enter()
     m_buttonState.reset();
 
     const auto result = IOPMAssertionDeclareUserActivity(
-        CFSTR("Deskflow client entry"), kIOPMUserActiveLocal, &m_userActivityAssertionID
+        CFSTR("Mono Sync client entry"), kIOPMUserActiveLocal, &m_userActivityAssertionID
     );
     if (result != kIOReturnSuccess) {
       LOG_WARN("failed to declare user activity: %d", result);
@@ -932,27 +932,27 @@ void OSXComputer::handleSystemEvent(const Event &event)
   switch (eventClass) {
   case kEventClassMouse:
     switch (GetEventKind(*carbonEvent)) {
-    case kDeskflowEventMouseScroll: {
+    case kMonoSyncEventMouseScroll: {
       OSStatus r;
       long xScroll;
       long yScroll;
 
       // get scroll amount
       r = GetEventParameter(
-          *carbonEvent, kDeskflowMouseScrollAxisX, typeSInt32, nullptr, sizeof(xScroll), nullptr, &xScroll
+          *carbonEvent, kMonoSyncMouseScrollAxisX, typeSInt32, nullptr, sizeof(xScroll), nullptr, &xScroll
       );
       if (r != noErr) {
         xScroll = 0;
       }
       r = GetEventParameter(
-          *carbonEvent, kDeskflowMouseScrollAxisY, typeSInt32, nullptr, sizeof(yScroll), nullptr, &yScroll
+          *carbonEvent, kMonoSyncMouseScrollAxisY, typeSInt32, nullptr, sizeof(yScroll), nullptr, &yScroll
       );
       if (r != noErr) {
         yScroll = 0;
       }
 
       if (xScroll != 0 || yScroll != 0) {
-        onMouseWheel(-mapScrollWheelToDeskflow(xScroll), mapScrollWheelToDeskflow(yScroll));
+        onMouseWheel(-mapScrollWheelToMonoSync(xScroll), mapScrollWheelToMonoSync(yScroll));
       }
     }
     }
@@ -1041,7 +1041,7 @@ bool OSXComputer::onMouseMove(CGEventRef event)
 bool OSXComputer::onMouseButton(bool pressed, uint16_t macButton)
 {
   // Buttons 2 and 3 are inverted on the mac
-  ButtonID button = mapMacButtonToDeskflow(macButton);
+  ButtonID button = mapMacButtonToMonoSync(macButton);
 
   if (pressed) {
     LOG_VERBOSE("event: button press button=%d", button);
@@ -1237,7 +1237,7 @@ bool OSXComputer::onHotKey(EventRef event) const
   return true;
 }
 
-ButtonID OSXComputer::mapDeskflowButtonToMac(uint16_t button) const
+ButtonID OSXComputer::mapMonoSyncButtonToMac(uint16_t button) const
 {
   switch (button) {
   case 1:
@@ -1255,7 +1255,7 @@ ButtonID OSXComputer::mapDeskflowButtonToMac(uint16_t button) const
   }
 }
 
-ButtonID OSXComputer::mapMacButtonToDeskflow(uint16_t macButton) const
+ButtonID OSXComputer::mapMacButtonToMonoSync(uint16_t macButton) const
 {
   switch (macButton) {
   case 1:
@@ -1273,7 +1273,7 @@ ButtonID OSXComputer::mapMacButtonToDeskflow(uint16_t macButton) const
   }
 }
 
-int32_t OSXComputer::mapScrollWheelToDeskflow(int32_t x) const
+int32_t OSXComputer::mapScrollWheelToMonoSync(int32_t x) const
 {
   // return accelerated scrolling
   double d = (1.0 + getScrollSpeed()) * x;
@@ -1664,7 +1664,7 @@ bool OSXComputer::HotKeyItem::operator<(const HotKeyItem &x) const
 }
 
 // Quartz event tap support for the secondary display. This makes sure that we
-// will show the cursor if a local event comes in while deskflow has the cursor
+// will show the cursor if a local event comes in while monosync has the cursor
 // off the computer.
 CGEventRef
 OSXComputer::handleCGInputEventSecondary(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *refcon)
@@ -1712,8 +1712,8 @@ CGEventRef OSXComputer::handleCGInputEvent(CGEventTapProxy proxy, CGEventType ty
     break;
   case kCGEventScrollWheel:
     computer->onMouseWheel(
-        computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis2)),
-        computer->mapScrollWheelToDeskflow(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis1))
+        computer->mapScrollWheelToMonoSync(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis2)),
+        computer->mapScrollWheelToMonoSync(CGEventGetIntegerValueField(event, kCGScrollWheelEventDeltaAxis1))
     );
     break;
   case kCGEventKeyDown:

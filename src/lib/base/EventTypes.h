@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2023 Input-Leap Developers
  * SPDX-FileCopyrightText: (C) 2013 - 2016 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -8,7 +8,7 @@
 #pragma once
 
 #include <stdint.h>
-namespace deskflow {
+namespace monosync {
 enum class EventTypes : uint32_t
 {
   /** An unknown event type. This type is used as a placeholder for unknown events when
@@ -242,4 +242,4 @@ enum class EventTypes : uint32_t
   /// Stop libei
   EISessionClosed,
 };
-} // namespace deskflow
+} // namespace monosync

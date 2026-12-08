@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2008 Volker Lanz <vl@fidra.de>
@@ -22,7 +22,7 @@
 #include <QFileDialog>
 #include <QMessageBox>
 
-using namespace deskflow::gui;
+using namespace monosync::gui;
 
 SettingsDialog::SettingsDialog(QWidget *parent, const ServerConfig &serverConfig)
     : QDialog(parent),
@@ -277,7 +277,7 @@ void SettingsDialog::loadFromConfig()
   const auto processMode = Settings::value(Settings::Core::ProcessMode).value<Settings::ProcessMode>();
   ui->groupService->setChecked(processMode == Settings::ProcessMode::Service);
 
-  if (!deskflow::platform::isWindows())
+  if (!monosync::platform::isWindows())
     ui->groupService->setVisible(false);
 
   if (Settings::value(Settings::Gui::SymbolicTrayIcon).toBool())
@@ -512,7 +512,7 @@ void SettingsDialog::resetToDefault()
   const auto processMode = Settings::defaultValue(Settings::Core::ProcessMode).value<Settings::ProcessMode>();
   ui->groupService->setChecked(processMode == Settings::ProcessMode::Service);
 
-  if (!deskflow::platform::isWindows())
+  if (!monosync::platform::isWindows())
     ui->groupService->setVisible(false);
 
   if (Settings::defaultValue(Settings::Gui::SymbolicTrayIcon).toBool())

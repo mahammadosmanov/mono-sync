@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -9,7 +9,7 @@
 
 #include "server/BaseClientProxy.h"
 
-namespace deskflow {
+namespace monosync {
 class Computer;
 }
 
@@ -25,7 +25,7 @@ public:
   /*!
   \c name is the name of the server and \p computer is primary computer.
   */
-  PrimaryClient(const std::string &name, deskflow::Computer *computer);
+  PrimaryClient(const std::string &name, monosync::Computer *computer);
   ~PrimaryClient() override = default;
 
   //! @name manipulators
@@ -130,7 +130,7 @@ public:
   std::string getSecureInputApp() const override;
   void secureInputNotification(const std::string &app) const override;
 
-  deskflow::IStream *getStream() const override
+  monosync::IStream *getStream() const override
   {
     return nullptr;
   }
@@ -140,7 +140,7 @@ public:
   }
 
 private:
-  deskflow::Computer *m_computer;
+  monosync::Computer *m_computer;
   bool m_clipboardDirty[kClipboardEnd] = {false, false};
   int32_t m_fakeInputCount = 0;
 };

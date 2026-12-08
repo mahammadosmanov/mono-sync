@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "deskflow/PlatformComputer.h"
+#include "monosync/PlatformComputer.h"
 #include "platform/OSXClipboard.h"
 #include "platform/OSXPowerManager.h"
 
@@ -132,14 +132,14 @@ private:
   void showCursor();
   void hideCursor();
 
-  // map deskflow mouse button to mac buttons
-  ButtonID mapDeskflowButtonToMac(uint16_t) const;
+  // map monosync mouse button to mac buttons
+  ButtonID mapMonoSyncButtonToMac(uint16_t) const;
 
-  // map mac mouse button to deskflow buttons
-  ButtonID mapMacButtonToDeskflow(uint16_t) const;
+  // map mac mouse button to monosync buttons
+  ButtonID mapMacButtonToMonoSync(uint16_t) const;
 
-  // map mac scroll wheel value to a deskflow scroll wheel value
-  int32_t mapScrollWheelToDeskflow(int32_t) const;
+  // map mac scroll wheel value to a monosync scroll wheel value
+  int32_t mapScrollWheelToMonoSync(int32_t) const;
 
   // get the current scroll wheel speed
   double getScrollSpeed() const;

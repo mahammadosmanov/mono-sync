@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -28,7 +28,7 @@ XWindowsEventQueueBuffer::XWindowsEventQueueBuffer(Display *display, Window wind
   assert(m_display != nullptr);
   assert(m_window != None);
 
-  m_userEvent = XInternAtom(m_display, "DESKFLOW_USER_EVENT", False);
+  m_userEvent = XInternAtom(m_display, "MONOSYNC_USER_EVENT", False);
   // set up for pipe hack
   int result = pipe2(m_pipefd, O_NONBLOCK);
   assert(result == 0);

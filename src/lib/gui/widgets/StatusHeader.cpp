@@ -13,9 +13,9 @@ namespace {
 constexpr int kHeight = 84;
 constexpr qreal kRadius = 10;
 
-QColor stateColor(deskflow::core::ConnectionState state, bool dark)
+QColor stateColor(monosync::core::ConnectionState state, bool dark)
 {
-  using deskflow::core::ConnectionState;
+  using monosync::core::ConnectionState;
   switch (state) {
   case ConnectionState::Connected:
     return dark ? QColor(0x3f, 0xb9, 0x50) : QColor(0x1a, 0x7f, 0x37);
@@ -46,7 +46,7 @@ StatusHeader::StatusHeader(QWidget *parent) : QWidget(parent)
   setFixedHeight(kHeight);
 }
 
-void StatusHeader::setState(deskflow::core::ConnectionState state)
+void StatusHeader::setState(monosync::core::ConnectionState state)
 {
   m_state = state;
   update();
@@ -64,7 +64,7 @@ QSize StatusHeader::minimumSizeHint() const
 
 void StatusHeader::paintEvent(QPaintEvent *)
 {
-  using deskflow::core::ConnectionState;
+  using monosync::core::ConnectionState;
   const QPalette pal = palette();
   const bool dark = pal.color(QPalette::WindowText).lightness() > pal.color(QPalette::Window).lightness();
   const QColor ink = pal.color(QPalette::WindowText);

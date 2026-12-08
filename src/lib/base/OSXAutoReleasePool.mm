@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -8,7 +8,7 @@
 
 #import <Foundation/Foundation.h>
 
-namespace deskflow {
+namespace monosync {
 
 bool runInAutoReleasePool(const std::function<bool()> &fn)
 {
@@ -17,4 +17,4 @@ bool runInAutoReleasePool(const std::function<bool()> &fn)
   }
 }
 
-} // namespace deskflow
+} // namespace monosync

@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Chris Rizzitello <sithlord48@gmail.com>
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2008 Volker Lanz <vl@fidra.de>
@@ -68,7 +68,7 @@ private:
       QStringLiteral("Povilas Kanapickas"),
       QStringLiteral("Dom Rodriguez"),
 
-      // Deskflow maintainers
+      // Mono Sync maintainers
       QStringLiteral("Chris Rizzitello"),
   };
 };

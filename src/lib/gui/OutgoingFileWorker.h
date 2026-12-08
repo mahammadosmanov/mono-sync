@@ -10,7 +10,7 @@
 #include <QFile>
 #include <QObject>
 
-#include "deskflow/FileTransferReceiver.h"
+#include "monosync/FileTransferReceiver.h"
 
 #include <atomic>
 #include <memory>

@@ -6,7 +6,7 @@
 
 #include "OutgoingFileWorker.h"
 
-#include "deskflow/FileTransferReceiver.h"
+#include "monosync/FileTransferReceiver.h"
 
 #include <QCryptographicHash>
 #include <QFileInfo>

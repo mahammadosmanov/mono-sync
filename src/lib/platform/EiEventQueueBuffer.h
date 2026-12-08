@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022 Red Hat, Inc.
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -14,7 +14,7 @@
 #include <mutex>
 #include <queue>
 
-namespace deskflow {
+namespace monosync {
 
 //! Event queue buffer for Ei
 class EiEventQueueBuffer : public IEventQueueBuffer
@@ -43,4 +43,4 @@ private:
   mutable std::mutex m_mutex;
 };
 
-} // namespace deskflow
+} // namespace monosync

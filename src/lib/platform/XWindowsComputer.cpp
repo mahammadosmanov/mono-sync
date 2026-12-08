@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -14,11 +14,11 @@
 #include "base/IEventQueue.h"
 #include "base/Log.h"
 #include "base/Stopwatch.h"
-#include "deskflow/App.h"
-#include "deskflow/ClientApp.h"
-#include "deskflow/Clipboard.h"
-#include "deskflow/DisplayException.h"
-#include "deskflow/KeyMap.h"
+#include "monosync/App.h"
+#include "monosync/ClientApp.h"
+#include "monosync/Clipboard.h"
+#include "monosync/DisplayException.h"
+#include "monosync/KeyMap.h"
 #include "platform/XDGKeyUtil.h"
 #include "platform/XWindowsClipboard.h"
 #include "platform/XWindowsConfig.h"
@@ -44,7 +44,7 @@ extern "C"
 #if HAVE_X11_EXTENSIONS_XTEST_H
 #include <X11/extensions/XTest.h>
 #else
-#error The XTest extension is required to build deskflow
+#error The XTest extension is required to build monosync
 #endif
 #if HAVE_X11_EXTENSIONS_XINERAMA_H
 // Xinerama.h may lack extern "C" for inclusion by C++
@@ -682,14 +682,14 @@ uint32_t XWindowsComputer::registerHotKey(KeyID key, KeyModifierMask mask)
     m_oldHotKeyIDs.push_back(id);
     m_hotKeys.erase(id);
     LOG(
-        (CLOG_WARN "failed to register hotkey %s (id=%04x mask=%04x)", deskflow::KeyMap::formatKey(key, mask).c_str(),
+        (CLOG_WARN "failed to register hotkey %s (id=%04x mask=%04x)", monosync::KeyMap::formatKey(key, mask).c_str(),
          key, mask)
     );
     return 0;
   }
 
   LOG(
-      (CLOG_DEBUG "registered hotkey %s (id=%04x mask=%04x) as id=%d", deskflow::KeyMap::formatKey(key, mask).c_str(),
+      (CLOG_DEBUG "registered hotkey %s (id=%04x mask=%04x) as id=%d", monosync::KeyMap::formatKey(key, mask).c_str(),
        key, mask, id)
   );
   return id;
@@ -914,7 +914,7 @@ void XWindowsComputer::setShape(int32_t width, int32_t height)
   // 0,0 to Wm,Hm where Wm (Hm) is the minimum width (height) over
   // all physical screens.  this warp only seems to happen if the
   // pointer wasn't in that region before the XWarpPointer().  the
-  // second (unexpected) warp causes deskflow to think the pointer
+  // second (unexpected) warp causes monosync to think the pointer
   // has been moved when it hasn't.  to work around the problem,
   // we warp the pointer to the center of the first physical
   // screen instead of the logical screen.
@@ -1005,7 +1005,7 @@ void XWindowsComputer::openIM()
     return;
   }
 
-  // find the appropriate style.  deskflow supports XIMPreeditNothing
+  // find the appropriate style.  monosync supports XIMPreeditNothing
   // only at the moment.
   XIMStyles *styles;
   if (XGetIMValues(im, XNQueryInputStyle, &styles, nullptr) != nullptr || styles == nullptr) {

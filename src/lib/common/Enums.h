@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2010 - 2018, 2024 - 2025 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 - 2007 Chris Schoeneman
@@ -10,7 +10,7 @@
 
 #include <QObject>
 
-namespace deskflow::client {
+namespace monosync::client {
 Q_NAMESPACE
 enum class ErrorType : uint8_t
 {
@@ -20,9 +20,9 @@ enum class ErrorType : uint8_t
   GenericError
 };
 Q_ENUM_NS(ErrorType)
-} // namespace deskflow::client
+} // namespace monosync::client
 
-namespace deskflow::core {
+namespace monosync::core {
 Q_NAMESPACE
 
 enum class ProcessState
@@ -53,4 +53,4 @@ enum class ConnectionRefusal
 };
 Q_ENUM_NS(ConnectionRefusal)
 
-} // namespace deskflow::core
+} // namespace monosync::core

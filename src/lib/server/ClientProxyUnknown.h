@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -12,7 +12,7 @@
 
 class ClientProxy;
 class EventQueueTimer;
-namespace deskflow {
+namespace monosync {
 class IStream;
 }
 class Server;
@@ -21,7 +21,7 @@ class IEventQueue;
 class ClientProxyUnknown
 {
 public:
-  ClientProxyUnknown(deskflow::IStream *stream, double timeout, Server *server, IEventQueue *events);
+  ClientProxyUnknown(monosync::IStream *stream, double timeout, Server *server, IEventQueue *events);
   ClientProxyUnknown(ClientProxyUnknown const &) = delete;
   ClientProxyUnknown(ClientProxyUnknown &&) = delete;
   ~ClientProxyUnknown();
@@ -41,7 +41,7 @@ public:
   ClientProxy *orphanClientProxy();
 
   //! Get the stream
-  deskflow::IStream *getStream()
+  monosync::IStream *getStream()
   {
     return m_stream;
   }
@@ -62,7 +62,7 @@ private:
   void handleDisconnect();
 
 private:
-  deskflow::IStream *m_stream = nullptr;
+  monosync::IStream *m_stream = nullptr;
   EventQueueTimer *m_timer = nullptr;
   ClientProxy *m_proxy = nullptr;
   bool m_ready = false;

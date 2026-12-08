@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -10,8 +10,8 @@
 
 #include "base/BaseException.h"
 #include "base/String.h"
-#include "deskflow/IPlatformComputer.h"
-#include "deskflow/OptionTypes.h"
+#include "monosync/IPlatformComputer.h"
+#include "monosync/OptionTypes.h"
 #include "net/NetworkAddress.h"
 #include "server/InputFilter.h"
 
@@ -19,15 +19,15 @@
 #include <map>
 #include <set>
 
-namespace deskflow::server {
+namespace monosync::server {
 class Config;
 class ConfigReadContext;
-} // namespace deskflow::server
+} // namespace monosync::server
 
 class IEventQueue;
 
 namespace std {
-template <> struct iterator_traits<deskflow::server::Config>
+template <> struct iterator_traits<monosync::server::Config>
 {
   using value_type = std::string;
   using difference_type = ptrdiff_t;
@@ -37,7 +37,7 @@ template <> struct iterator_traits<deskflow::server::Config>
 };
 } // namespace std
 
-namespace deskflow::server {
+namespace monosync::server {
 
 //! Server configuration
 /*!
@@ -134,8 +134,8 @@ private:
   public:
     ScreenOptions m_options;
   };
-  using CellMap = std::map<std::string, Cell, deskflow::string::CaselessCmp>;
-  using NameMap = std::map<std::string, std::string, deskflow::string::CaselessCmp>;
+  using CellMap = std::map<std::string, Cell, monosync::string::CaselessCmp>;
+  using NameMap = std::map<std::string, std::string, monosync::string::CaselessCmp>;
 
 public:
   using link_const_iterator = Cell::const_iterator;
@@ -252,10 +252,10 @@ public:
 
   //! Set server address
   /*!
-  Set the deskflow listen addresses.  There is no default address so
+  Set the monosync listen addresses.  There is no default address so
   this must be called to run a server using this configuration.
   */
-  void setDeskflowAddress(const NetworkAddress &);
+  void setMonoSyncAddress(const NetworkAddress &);
 
   //! Add a computer option
   /*!
@@ -341,7 +341,7 @@ public:
   link_const_iterator endNeighbor(const std::string &) const;
 
   //! Get the server address
-  const NetworkAddress &getDeskflowAddress() const;
+  const NetworkAddress &getMonoSyncAddress() const;
 
   //! Get the computer options
   /*!
@@ -412,7 +412,7 @@ private:
 private:
   CellMap m_map;
   NameMap m_nameToCanonicalName;
-  NetworkAddress m_deskflowAddress;
+  NetworkAddress m_monosyncAddress;
   ScreenOptions m_globalOptions;
   InputFilter m_inputFilter;
   bool m_hasLockToComputerAction = false;
@@ -481,4 +481,4 @@ private:
   std::string m_error;
 };
 
-} // namespace deskflow::server
+} // namespace monosync::server

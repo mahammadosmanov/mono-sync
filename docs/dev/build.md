@@ -1,8 +1,8 @@
 # Building Mono Sync
 
-Mono Sync is a derivative of Deskflow `v1.27.0`. These instructions describe the native build in this repository; source and license provenance are in [UPSTREAM.md](../UPSTREAM.md).
+These instructions describe the native build in this repository.
 
-To build Deskflow you will a minimum of: 
+To build Mono Sync you will a minimum of: 
     - [cmake] 3.24+
     - [Qt] 6.7.0+
     - [openssl] 3.0+
@@ -39,7 +39,7 @@ Example cmake configuration:
 
 ### Windows Configuration
 
- It is recommended to use vcpkg to install the dependencies. The first time you configure Deskflow, all dependencies other than Qt will be built. If you don't want to use vcpkg, you must manually setup the dependencies. However, that will not be covered by this document.
+ It is recommended to use vcpkg to install the dependencies. The first time you configure Mono Sync, all dependencies other than Qt will be built. If you don't want to use vcpkg, you must manually setup the dependencies. However, that will not be covered by this document.
  
 #### Windows and Qt
 

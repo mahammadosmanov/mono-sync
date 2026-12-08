@@ -1,16 +1,16 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Red Hat, Inc.
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
 #pragma once
 
-#include "deskflow/ClipboardTypes.h"
-#include "deskflow/IClipboard.h"
+#include "monosync/ClipboardTypes.h"
+#include "monosync/IClipboard.h"
 #include <mutex>
 
-namespace deskflow {
+namespace monosync {
 
 //! EI/Portal clipboard implementation
 /*!
@@ -51,4 +51,4 @@ private:
   std::string m_data[static_cast<int>(Format::TotalFormats)] = {"", "", ""};
 };
 
-} // namespace deskflow
+} // namespace monosync

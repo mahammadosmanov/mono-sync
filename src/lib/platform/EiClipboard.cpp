@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Red Hat, Inc.
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -7,7 +7,7 @@
 #include "platform/EiClipboard.h"
 #include "base/Log.h"
 
-namespace deskflow {
+namespace monosync {
 
 EiClipboard::EiClipboard(ClipboardID id) : m_id(id)
 {
@@ -105,4 +105,4 @@ std::string EiClipboard::get(Format format) const
   return m_data[static_cast<int>(format)];
 }
 
-} // namespace deskflow
+} // namespace monosync

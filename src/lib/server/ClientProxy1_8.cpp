@@ -1,17 +1,17 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2015 - 2021 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
 #include "base/Log.h"
-#include "deskflow/KeyboardLayoutManager.h"
-#include "deskflow/ProtocolUtil.h"
+#include "monosync/KeyboardLayoutManager.h"
+#include "monosync/ProtocolUtil.h"
 
 #include "ClientProxy1_8.h"
 
 ClientProxy1_8::ClientProxy1_8(
-    const std::string &name, deskflow::IStream *adoptedStream, Server *server, IEventQueue *events
+    const std::string &name, monosync::IStream *adoptedStream, Server *server, IEventQueue *events
 )
     : ClientProxy1_7(name, adoptedStream, server, events)
 {
@@ -20,7 +20,7 @@ ClientProxy1_8::ClientProxy1_8(
 
 void ClientProxy1_8::synchronizeLanguages() const
 {
-  deskflow::KeyboardLayoutManager layoutManager;
+  monosync::KeyboardLayoutManager layoutManager;
   auto localLayouts = layoutManager.getSerializedLocalLayouts();
   if (!localLayouts.empty()) {
     LOG_VERBOSE("send server languages to the client: %s", localLayouts.c_str());

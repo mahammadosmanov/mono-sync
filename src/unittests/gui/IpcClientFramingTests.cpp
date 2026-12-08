@@ -5,7 +5,7 @@
  */
 
 #include "common/VersionInfo.h"
-#include "deskflow/FileTransferProtocol.h"
+#include "monosync/FileTransferProtocol.h"
 #include "gui/ipc/IpcClient.h"
 
 #include <QLocalServer>
@@ -15,7 +15,7 @@
 
 namespace {
 
-class TestIpcClient : public deskflow::gui::ipc::IpcClient
+class TestIpcClient : public monosync::gui::ipc::IpcClient
 {
 public:
   explicit TestIpcClient(const QString &name) : IpcClient(nullptr, name, QStringLiteral("test")) {}
@@ -131,7 +131,7 @@ void IpcClientFramingTests::delayedGuiAttachmentRequestsCurrentAvailability()
   QVERIFY(server.listen(socketName));
 
   TestIpcClient client(socketName);
-  connect(&client, &deskflow::gui::ipc::IpcClient::connected, &client, [&client] {
+  connect(&client, &monosync::gui::ipc::IpcClient::connected, &client, [&client] {
     client.sendFileTransferMessage(FileTransferProtocol::availabilityRefreshRequest());
   });
   client.connectToServer();

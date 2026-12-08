@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016, 2026 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -8,12 +8,12 @@
 
 #pragma once
 
-#include "deskflow/IClient.h"
+#include "monosync/IClient.h"
 
 #include "base/Event.h"
 #include "base/EventTypes.h"
 #include "common/Enums.h"
-#include "deskflow/IClipboard.h"
+#include "monosync/IClipboard.h"
 #include "net/NetworkAddress.h"
 
 #include <climits>
@@ -21,22 +21,22 @@
 
 class Event;
 class EventQueueTimer;
-namespace deskflow {
+namespace monosync {
 class Computer;
 }
 class ServerProxy;
 class IDataSocket;
 class ISocketFactory;
-namespace deskflow {
+namespace monosync {
 class IStream;
 }
 class IEventQueue;
 class Thread;
 class TCPSocket;
 
-//! Deskflow client
+//! Mono Sync client
 /*!
-This class implements the top-level client algorithms for deskflow.
+This class implements the top-level client algorithms for monosync.
 */
 class Client : public IClient
 {
@@ -51,14 +51,14 @@ public:
     };
 
     DisconnectRequest(Kind kind, const char *message);
-    DisconnectRequest(deskflow::core::ConnectionRefusal reason, const char *message);
+    DisconnectRequest(monosync::core::ConnectionRefusal reason, const char *message);
 
     Kind kind() const
     {
       return m_kind;
     }
 
-    deskflow::core::ConnectionRefusal refusalReason() const
+    monosync::core::ConnectionRefusal refusalReason() const
     {
       return m_refusalReason;
     }
@@ -70,7 +70,7 @@ public:
 
   private:
     Kind m_kind = Kind::Disconnect;
-    deskflow::core::ConnectionRefusal m_refusalReason = deskflow::core::ConnectionRefusal::ProtocolError;
+    monosync::core::ConnectionRefusal m_refusalReason = monosync::core::ConnectionRefusal::ProtocolError;
     std::string m_message;
   };
 
@@ -93,7 +93,7 @@ public:
   */
   Client(
       IEventQueue *events, const std::string &name, const NetworkAddress &address, ISocketFactory *socketFactory,
-      deskflow::Computer *computer
+      monosync::Computer *computer
   );
   Client(Client const &) = delete;
   Client(Client &&) = delete;
@@ -124,7 +124,7 @@ public:
   Disconnects from the server with an optional error message.
   Unlike disconnect this function doesn't try to use other ip addresses
   */
-  void refuseConnection(deskflow::core::ConnectionRefusal reason, const char *msg);
+  void refuseConnection(monosync::core::ConnectionRefusal reason, const char *msg);
 
   //! Notify of handshake complete
   /*!
@@ -194,7 +194,7 @@ public:
 private:
   void saveRelativeRestorePosition();
   void sendClipboard(ClipboardID);
-  void sendEvent(deskflow::EventTypes);
+  void sendEvent(monosync::EventTypes);
   void sendConnectionFailedEvent(const char *msg);
   void setupConnecting();
   void setupConnection();
@@ -224,8 +224,8 @@ private:
   std::string m_name;
   NetworkAddress m_serverAddress;
   ISocketFactory *m_socketFactory = nullptr;
-  deskflow::Computer *m_computer = nullptr;
-  deskflow::IStream *m_stream = nullptr;
+  monosync::Computer *m_computer = nullptr;
+  monosync::IStream *m_stream = nullptr;
   EventQueueTimer *m_timer = nullptr;
   ServerProxy *m_server = nullptr;
   bool m_ready = false;

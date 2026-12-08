@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -7,16 +7,16 @@
 #include "client/ServerProxy1_8.h"
 
 #include "base/Log.h"
-#include "deskflow/ProtocolTypes.h"
-#include "deskflow/ProtocolUtil.h"
-#include "deskflow/ipc/CoreIpc.h"
+#include "monosync/ProtocolTypes.h"
+#include "monosync/ProtocolUtil.h"
+#include "monosync/ipc/CoreIpc.h"
 
 #include <cstring>
 #include <string>
 
 #include <QString>
 
-ServerProxy1_8::ServerProxy1_8(Client *client, deskflow::IStream *stream, IEventQueue *events)
+ServerProxy1_8::ServerProxy1_8(Client *client, monosync::IStream *stream, IEventQueue *events)
     : ServerProxy1_7(client, stream, events)
 {
 }

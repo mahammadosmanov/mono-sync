@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -7,9 +7,9 @@
 
 #pragma once
 
-#include "deskflow/IClient.h"
+#include "monosync/IClient.h"
 
-namespace deskflow {
+namespace monosync {
 class IStream;
 }
 
@@ -81,7 +81,7 @@ public:
   virtual std::string getSecureInputApp() const = 0;
   virtual void secureInputNotification(const std::string &app) const = 0;
   std::string getName() const override;
-  virtual deskflow::IStream *getStream() const = 0;
+  virtual monosync::IStream *getStream() const = 0;
 
 private:
   std::string m_name;

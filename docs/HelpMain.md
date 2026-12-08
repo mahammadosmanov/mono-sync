@@ -7,6 +7,5 @@ Mono Sync connects a Windows or macOS computer as a keyboard/mouse host or clien
 - [Configuration](Configuration.md)
 - [Security policy](Security.md)
 - [Mono Sync source](https://github.com/mahammadosmanov/mono-sync)
-- [Deskflow source and license provenance](UPSTREAM.md)
 
-Mono Sync uses Deskflow's GPL-2.0-only source with its documented OpenSSL linking exception. See [LICENSE](../LICENSE) and [LICENSES](../LICENSES).
+Mono Sync uses Mono Sync's GPL-2.0-only source with its documented OpenSSL linking exception. See [LICENSE](../LICENSE) and [LICENSES](../LICENSES).

@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -12,7 +12,7 @@
 #include <QDir>
 #include <QProcess>
 
-namespace deskflow::gui::diagnostic {
+namespace monosync::gui::diagnostic {
 
 void restart()
 {
@@ -64,4 +64,4 @@ void clearSettings(bool enableRestart)
   }
 }
 
-} // namespace deskflow::gui::diagnostic
+} // namespace monosync::gui::diagnostic

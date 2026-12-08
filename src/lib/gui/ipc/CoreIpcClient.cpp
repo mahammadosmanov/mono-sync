@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025-2026 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -23,7 +23,7 @@
 #include <unistd.h>
 #endif
 
-namespace deskflow::gui::ipc {
+namespace monosync::gui::ipc {
 
 CoreIpcClient::CoreIpcClient(QObject *parent) : IpcClient(parent, coreIpcServerName(), QStringLiteral("core"))
 {
@@ -133,4 +133,4 @@ void CoreIpcClient::processCommand(const QString &command, const QStringList &pa
   Q_EMIT commandReceived(command, args);
 }
 
-} // namespace deskflow::gui::ipc
+} // namespace monosync::gui::ipc

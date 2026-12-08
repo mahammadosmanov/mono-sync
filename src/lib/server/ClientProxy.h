@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -9,7 +9,7 @@
 
 #include "server/BaseClientProxy.h"
 
-namespace deskflow {
+namespace monosync {
 class IStream;
 }
 
@@ -20,7 +20,7 @@ public:
   /*!
   \c name is the name of the client.
   */
-  ClientProxy(const std::string &name, deskflow::IStream *adoptedStream);
+  ClientProxy(const std::string &name, monosync::IStream *adoptedStream);
   ClientProxy(ClientProxy const &) = delete;
   ClientProxy(ClientProxy &&) = delete;
   ~ClientProxy() override;
@@ -45,7 +45,7 @@ public:
   /*!
   Returns the original stream passed to the c'tor.
   */
-  deskflow::IStream *getStream() const override;
+  monosync::IStream *getStream() const override;
 
   //@}
 
@@ -77,5 +77,5 @@ public:
   void secureInputNotification(const std::string &app) const override = 0;
 
 private:
-  deskflow::IStream *m_stream;
+  monosync::IStream *m_stream;
 };

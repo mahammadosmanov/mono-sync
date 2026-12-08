@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -15,7 +15,7 @@
 /*!
 Provides functions for string manipulation.
 */
-namespace deskflow::string {
+namespace monosync::string {
 
 //! Format positional arguments
 /*!
@@ -61,4 +61,4 @@ public:
   static bool cmpLess(const std::string::value_type &a, const std::string::value_type &b);
 };
 
-} // namespace deskflow::string
+} // namespace monosync::string

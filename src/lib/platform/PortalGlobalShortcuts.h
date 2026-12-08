@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -19,9 +19,9 @@
 #include <string>
 #include <vector>
 
-#include "deskflow/KeyTypes.h"
+#include "monosync/KeyTypes.h"
 
-namespace deskflow {
+namespace monosync {
 
 class EiComputer;
 
@@ -100,7 +100,7 @@ private:
     std::string preferredTrigger;
   };
 
-  static std::optional<xkb_keysym_t> deskflowKeyToXkbKeysym(KeyID key);
+  static std::optional<xkb_keysym_t> monosyncKeyToXkbKeysym(KeyID key);
   static std::string keyNameForPreferredTrigger(KeyID key);
   static std::string makePreferredTrigger(KeyID key, KeyModifierMask mask);
   static bool isValidPreferredTriggerIdentifier(const std::string &name);
@@ -137,4 +137,4 @@ private:
   std::vector<Binding> m_bindings;
 };
 
-} // namespace deskflow
+} // namespace monosync

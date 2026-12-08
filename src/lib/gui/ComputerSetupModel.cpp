@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Chris Rizzitello <sithlord48@gmail.com>
  * SPDX-FileCopyrightText: (C) 2012 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2008 Volker Lanz <vl@fidra.de>
@@ -15,7 +15,7 @@
 #include <QIcon>
 #include <QMimeData>
 
-const QString ComputerSetupModel::m_MimeType = "application/x-deskflow-computer";
+const QString ComputerSetupModel::m_MimeType = "application/x-monosync-computer";
 
 ComputerSetupModel::ComputerSetupModel(ComputerList &computers, int numColumns, int numRows)
     : QAbstractTableModel(nullptr),

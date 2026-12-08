@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -45,9 +45,9 @@ std::string MSWindowsClipboardHTMLConverter::doFromIClipboard(const std::string 
   // StartHTML is constant by the design of the prefix
   uint32_t EndHTML = EndFragment + (uint32_t)suffix.size();
 
-  prefix.replace(prefix.find("XXXXXXXXXX"), 10, deskflow::string::sprintf("%010u", StartFragment));
-  prefix.replace(prefix.find("YYYYYYYYYY"), 10, deskflow::string::sprintf("%010u", EndFragment));
-  prefix.replace(prefix.find("ZZZZZZZZZZ"), 10, deskflow::string::sprintf("%010u", EndHTML));
+  prefix.replace(prefix.find("XXXXXXXXXX"), 10, monosync::string::sprintf("%010u", StartFragment));
+  prefix.replace(prefix.find("YYYYYYYYYY"), 10, monosync::string::sprintf("%010u", EndFragment));
+  prefix.replace(prefix.find("ZZZZZZZZZZ"), 10, monosync::string::sprintf("%010u", EndHTML));
 
   // concatenate
   prefix += data;

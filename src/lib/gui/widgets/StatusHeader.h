@@ -18,7 +18,7 @@ class StatusHeader : public QWidget
   Q_OBJECT
 public:
   explicit StatusHeader(QWidget *parent = nullptr);
-  void setState(deskflow::core::ConnectionState state);
+  void setState(monosync::core::ConnectionState state);
   QSize sizeHint() const override;
   QSize minimumSizeHint() const override;
 
@@ -26,5 +26,5 @@ protected:
   void paintEvent(QPaintEvent *event) override;
 
 private:
-  deskflow::core::ConnectionState m_state = deskflow::core::ConnectionState::Disconnected;
+  monosync::core::ConnectionState m_state = monosync::core::ConnectionState::Disconnected;
 };

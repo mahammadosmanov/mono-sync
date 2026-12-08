@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -15,7 +15,7 @@
 
 #include "common/Constants.h"
 
-namespace deskflow::gui {
+namespace monosync::gui {
 
 /**
  * @brief Detects dark mode in a universal manner (all Qt versions).
@@ -49,7 +49,7 @@ inline void updateIconTheme()
     QIcon::setFallbackThemeName(themeName);
   QIcon::setFallbackSearchPaths({QStringLiteral(":/icons/%1").arg(themeName)});
 }
-} // namespace deskflow::gui
+} // namespace monosync::gui
 
 inline QFont fixedFont()
 {

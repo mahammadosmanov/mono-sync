@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2025 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -13,7 +13,7 @@
 #include "base/TMethodJob.h"
 #include "common/Constants.h"
 #include "common/LogLevel.h"
-#include "deskflow/App.h"
+#include "monosync/App.h"
 #include "mt/Thread.h"
 #include "platform/MSWindowsHandle.h"
 
@@ -37,9 +37,9 @@ HANDLE openProcessForKill(const PROCESSENTRY32 &entry)
   if (entry.th32ProcessID == 0)
     return nullptr;
 
-  if (_wcsicmp(entry.szExeFile, L"deskflow-client.exe") != 0 && //
-      _wcsicmp(entry.szExeFile, L"deskflow-server.exe") != 0 && //
-      _wcsicmp(entry.szExeFile, L"deskflow-core.exe") != 0) {
+  if (_wcsicmp(entry.szExeFile, L"monosync-client.exe") != 0 && //
+      _wcsicmp(entry.szExeFile, L"monosync-server.exe") != 0 && //
+      _wcsicmp(entry.szExeFile, L"monosync-core.exe") != 0) {
     return nullptr;
   }
 
@@ -272,7 +272,7 @@ void MSWindowsWatchdog::startProcess()
     m_process.reset();
   }
 
-  m_process = std::make_unique<deskflow::platform::MSWindowsProcess>(m_command, m_outputWritePipe, m_outputWritePipe);
+  m_process = std::make_unique<monosync::platform::MSWindowsProcess>(m_command, m_outputWritePipe, m_outputWritePipe);
 
   LOG_INFO("running command (%s): %ls", m_elevateProcess ? "elevated" : "not elevated", m_command.c_str());
 
@@ -408,7 +408,7 @@ void MSWindowsWatchdog::shutdownExistingProcesses()
 
     if (HANDLE handle = openProcessForKill(entry); handle != nullptr) {
       LOG_DEBUG("shutting down process, name=%s, pid=%d", entry.szExeFile, entry.th32ProcessID);
-      deskflow::platform::MSWindowsProcess::shutdown(handle, entry.th32ProcessID);
+      monosync::platform::MSWindowsProcess::shutdown(handle, entry.th32ProcessID);
       CloseHandle(handle);
     }
 

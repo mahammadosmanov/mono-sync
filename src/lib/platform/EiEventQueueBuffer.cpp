@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022 Red Hat, Inc.
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -18,7 +18,7 @@
 #include <poll.h>
 #include <unistd.h>
 
-namespace deskflow {
+namespace monosync {
 
 EiEventQueueBuffer::EiEventQueueBuffer(ei *ei, IEventQueue *events) : m_ei{ei_ref(ei)}, m_events{events}
 {
@@ -132,4 +132,4 @@ bool EiEventQueueBuffer::isEmpty() const
   return m_queue.empty();
 }
 
-} // namespace deskflow
+} // namespace monosync

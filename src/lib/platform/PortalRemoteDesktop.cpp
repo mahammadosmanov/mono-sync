@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 - 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2024, 2026 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022 Red Hat, Inc.
@@ -16,7 +16,7 @@
 #include "platform/PortalClipboard.h"
 #endif
 
-namespace deskflow {
+namespace monosync {
 
 PortalRemoteDesktop::PortalRemoteDesktop(EiComputer *computer, IEventQueue *events)
     : m_computer{computer},
@@ -271,4 +271,4 @@ void PortalRemoteDesktop::handleSelectionOwnerChanged(XdpSession *session, char 
 #endif
 }
 
-} // namespace deskflow
+} // namespace monosync

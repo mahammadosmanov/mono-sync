@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -10,8 +10,8 @@
 #include "base/IEventQueue.h"
 #include "client/Client.h"
 #include "client/ServerProxy.h"
-#include "deskflow/AppUtil.h"
-#include "deskflow/ProtocolTypes.h"
+#include "monosync/AppUtil.h"
+#include "monosync/ProtocolTypes.h"
 #include "io/IStream.h"
 
 #include <QTest>
@@ -46,7 +46,7 @@ public:
   }
 };
 
-class FakeStream : public deskflow::IStream
+class FakeStream : public monosync::IStream
 {
 public:
   void push(const std::string &bytes)
@@ -324,7 +324,7 @@ void ServerProxyTests::parseHandshakeMessage_protocolError_queuesRefusalRequest(
   const auto *request = disconnectRequest(events);
   QVERIFY(request != nullptr);
   QVERIFY(request->kind() == Client::DisconnectRequest::Kind::Refuse);
-  QVERIFY(request->refusalReason() == deskflow::core::ConnectionRefusal::ProtocolError);
+  QVERIFY(request->refusalReason() == monosync::core::ConnectionRefusal::ProtocolError);
   QCOMPARE(QString::fromUtf8(request->message()), QStringLiteral("server reported a protocol error"));
 }
 

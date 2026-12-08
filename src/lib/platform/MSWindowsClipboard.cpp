@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -71,7 +71,7 @@ bool MSWindowsClipboard::empty()
     return false;
   }
 
-  // mark clipboard as being owned by deskflow
+  // mark clipboard as being owned by monosync
   HGLOBAL data = GlobalAlloc(GMEM_MOVEABLE | GMEM_DDESHARE, 1);
   if (nullptr == SetClipboardData(getOwnershipFormat(), data)) {
     LOG_WARN("failed to set clipboard data");
@@ -205,11 +205,11 @@ void MSWindowsClipboard::clearConverters()
   m_converters.clear();
 }
 
-bool MSWindowsClipboard::isOwnedByDeskflow()
+bool MSWindowsClipboard::isOwnedByMonoSync()
 {
   // create ownership format if we haven't yet
   if (s_ownershipFormat == 0) {
-    s_ownershipFormat = RegisterClipboardFormat(TEXT("Deskflow Ownership"));
+    s_ownershipFormat = RegisterClipboardFormat(TEXT("Mono Sync Ownership"));
   }
   return (IsClipboardFormatAvailable(getOwnershipFormat()) != 0);
 }
@@ -218,7 +218,7 @@ UINT MSWindowsClipboard::getOwnershipFormat()
 {
   // create ownership format if we haven't yet
   if (s_ownershipFormat == 0) {
-    s_ownershipFormat = RegisterClipboardFormat(TEXT("Deskflow Ownership"));
+    s_ownershipFormat = RegisterClipboardFormat(TEXT("Mono Sync Ownership"));
   }
 
   // return the format

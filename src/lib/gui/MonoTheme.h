@@ -17,7 +17,7 @@
 #include <QStyle>
 #include <QStyleFactory>
 
-namespace deskflow::gui::theme {
+namespace monosync::gui::theme {
 
 /**
  * Flat, neutral colours with one blue accent. Light and dark follow the system.
@@ -279,4 +279,4 @@ inline void apply(QApplication &app)
   app.setStyleSheet(styleSheet(colors));
 }
 
-} // namespace deskflow::gui::theme
+} // namespace monosync::gui::theme

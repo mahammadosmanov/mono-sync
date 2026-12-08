@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Devs.
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022 Red Hat, Inc.
@@ -10,14 +10,14 @@
 
 #include "base/Log.h"
 #include "common/Settings.h"
-#include "deskflow/AppUtil.h"
+#include "monosync/AppUtil.h"
 #include "platform/XDGKeyUtil.h"
 
 #include <cstddef>
 #include <memory>
 #include <unistd.h>
 
-namespace deskflow {
+namespace monosync {
 
 EiKeyState::EiKeyState(EiComputer *computer, IEventQueue *events)
     : KeyState(
@@ -190,7 +190,7 @@ std::uint32_t EiKeyState::convertModMask(xkb_mod_mask_t xkbModMaskIn, bool mapMo
 // Only way to figure out whether a key is a modifier key is to press it,
 // check if a modifier changed state and then release it again.
 // Luckily xkbcommon allows us to do this in a separate state.
-void EiKeyState::assignGeneratedModifiers(std::uint32_t keycode, deskflow::KeyMap::KeyItem &item)
+void EiKeyState::assignGeneratedModifiers(std::uint32_t keycode, monosync::KeyMap::KeyItem &item)
 {
   xkb_mod_mask_t xkbModMask = 0;
   auto state = xkb_state_new(m_xkbKeymap);
@@ -211,7 +211,7 @@ void EiKeyState::assignGeneratedModifiers(std::uint32_t keycode, deskflow::KeyMa
   item.m_generates = convertModMask(xkbModMask);
 }
 
-void EiKeyState::getKeyMap(deskflow::KeyMap &keyMap)
+void EiKeyState::getKeyMap(monosync::KeyMap &keyMap)
 {
   auto minKeycode = xkb_keymap_min_keycode(m_xkbKeymap);
   auto maxKeycode = xkb_keymap_max_keycode(m_xkbKeymap);
@@ -250,7 +250,7 @@ void EiKeyState::getKeyMap(deskflow::KeyMap &keyMap)
           continue;
         }
 
-        deskflow::KeyMap::KeyItem item{};
+        monosync::KeyMap::KeyItem item{};
         KeySym sym = keysym;
         item.m_id = XDGKeyUtil::mapKeySymToKeyID(sym);
         item.m_button = static_cast<KeyButton>(keycode) - 8; // X keycode offset
@@ -374,4 +374,4 @@ void EiKeyState::clearStaleModifiers()
   m_xkbState = xkb_state_new(m_xkbKeymap);
   xkb_state_update_mask(m_xkbState, 0, 0, lockedMods, 0, 0, lockedLayout);
 }
-} // namespace deskflow
+} // namespace monosync

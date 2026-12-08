@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2011 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -8,7 +8,7 @@
 #include "platform/MSWindowsHook.h"
 #include "base/DirectionTypes.h"
 #include "base/Log.h"
-#include "deskflow/DisplayException.h"
+#include "monosync/DisplayException.h"
 
 #include <cstring>
 #include <mutex>
@@ -232,10 +232,10 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
   // passing events through and not report them to the server.  this
   // is used to allow the server to synthesize events locally but
   // not pick them up as user events.
-  if (wParam == DESKFLOW_HOOK_FAKE_INPUT_VIRTUAL_KEY && ((lParam >> 16) & 0xffu) == DESKFLOW_HOOK_FAKE_INPUT_SCANCODE) {
+  if (wParam == MONOSYNC_HOOK_FAKE_INPUT_VIRTUAL_KEY && ((lParam >> 16) & 0xffu) == MONOSYNC_HOOK_FAKE_INPUT_SCANCODE) {
     // update flag
     g_fakeServerInput = ((lParam & 0x80000000u) == 0);
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_DEBUG, 0xff000000u | wParam, lParam);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_DEBUG, 0xff000000u | wParam, lParam);
 
     // discard event
     return true;
@@ -244,7 +244,7 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
   // if we're expecting fake input then just pass the event through
   // and do not forward to the server
   if (g_fakeServerInput) {
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_DEBUG, 0xfe000000u | wParam, lParam);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_DEBUG, 0xfe000000u | wParam, lParam);
     return false;
   }
 
@@ -255,7 +255,7 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
   }
 
   // tell server about event
-  PostThreadMessage(g_threadID, DESKFLOW_MSG_DEBUG, wParam, lParam);
+  PostThreadMessage(g_threadID, MONOSYNC_MSG_DEBUG, wParam, lParam);
 
   // we need the keyboard state for ToAscii()
   BYTE keys[256];
@@ -264,7 +264,7 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
   // Update the physical state before ignoring a dead key release so it cannot remain down in the resync snapshot.
   if ((g_deadVirtKey == wParam || g_deadRelease == wParam) && (lParam & 0x80000000u) != 0) {
     g_deadRelease = 0;
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_DEBUG, wParam | 0x04000000, lParam);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_DEBUG, wParam | 0x04000000, lParam);
     return false;
   }
 
@@ -322,13 +322,13 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
   // if mapping failed and ctrl and alt are pressed then try again
   // with both not pressed.  this handles the case where ctrl and
   // alt are being used as individual modifiers rather than AltGr.
-  // we note that's the case in the message sent back to deskflow
+  // we note that's the case in the message sent back to monosync
   // because there's no simple way to deduce it after the fact.
   // we have to put the dead key back first, if there was one.
   bool noAltGr = false;
   if (n == 0 && (control & 0x80) != 0 && (menu & 0x80) != 0) {
     noAltGr = true;
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_DEBUG, wParam | 0x05000000, lParam);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_DEBUG, wParam | 0x05000000, lParam);
     setDeadKey(wc, 2, flags);
 
     BYTE keys2[256];
@@ -345,7 +345,7 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
   }
 
   PostThreadMessage(
-      g_threadID, DESKFLOW_MSG_DEBUG, (wc[0] & 0xffff) | ((wParam & 0xff) << 16) | ((n & 0xf) << 24) | 0x60000000,
+      g_threadID, MONOSYNC_MSG_DEBUG, (wc[0] & 0xffff) | ((wParam & 0xff) << 16) | ((n & 0xf) << 24) | 0x60000000,
       lParam
   );
   WPARAM charAndVirtKey = 0;
@@ -385,8 +385,8 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
     // previous dead key not composed.  send a fake key press
     // and release for the dead key to our window.
     WPARAM deadCharAndVirtKey = makeKeyMsg((UINT)g_deadVirtKey, wc[0], noAltGr);
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_KEY, deadCharAndVirtKey, g_deadLParam & 0x7fffffffu);
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_KEY, deadCharAndVirtKey, g_deadLParam | 0x80000000u);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_KEY, deadCharAndVirtKey, g_deadLParam & 0x7fffffffu);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_KEY, deadCharAndVirtKey, g_deadLParam | 0x80000000u);
 
     // use uncomposed character
     charAndVirtKey = makeKeyMsg((UINT)wParam, wc[1], noAltGr);
@@ -413,8 +413,8 @@ static bool keyboardHookHandler(WPARAM wParam, LPARAM lParam)
   // XXX -- with hot keys for actions we may only need to do this when
   // forwarding.
   if (charAndVirtKey != 0) {
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_DEBUG, charAndVirtKey | 0x07000000, lParam);
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_KEY, charAndVirtKey, lParam);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_DEBUG, charAndVirtKey | 0x07000000, lParam);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_KEY, charAndVirtKey, lParam);
   }
 
   if (g_mode == kHOOK_RELAY_EVENTS) {
@@ -516,20 +516,20 @@ static bool mouseHookHandler(WPARAM wParam, int32_t x, int32_t y, int32_t data)
   case WM_NCRBUTTONUP:
   case WM_NCXBUTTONUP:
     // always relay the event.  eat it if relaying.
-    PostThreadMessage(g_threadID, DESKFLOW_MSG_MOUSE_BUTTON, wParam, data);
+    PostThreadMessage(g_threadID, MONOSYNC_MSG_MOUSE_BUTTON, wParam, data);
     return (g_mode == kHOOK_RELAY_EVENTS);
 
   case WM_MOUSEWHEEL:
     if (g_mode == kHOOK_RELAY_EVENTS) {
       // relay event
-      PostThreadMessage(g_threadID, DESKFLOW_MSG_MOUSE_WHEEL, data, 0);
+      PostThreadMessage(g_threadID, MONOSYNC_MSG_MOUSE_WHEEL, data, 0);
     }
     return (g_mode == kHOOK_RELAY_EVENTS);
 
   case WM_MOUSEHWHEEL:
     if (g_mode == kHOOK_RELAY_EVENTS) {
       // relay event
-      PostThreadMessage(g_threadID, DESKFLOW_MSG_MOUSE_WHEEL, 0, data);
+      PostThreadMessage(g_threadID, MONOSYNC_MSG_MOUSE_WHEEL, 0, data);
     }
     return (g_mode == kHOOK_RELAY_EVENTS);
 
@@ -537,7 +537,7 @@ static bool mouseHookHandler(WPARAM wParam, int32_t x, int32_t y, int32_t data)
   case WM_MOUSEMOVE:
     if (g_mode == kHOOK_RELAY_EVENTS) {
       // relay and eat event
-      PostThreadMessage(g_threadID, DESKFLOW_MSG_MOUSE_MOVE, x, y);
+      PostThreadMessage(g_threadID, MONOSYNC_MSG_MOUSE_MOVE, x, y);
       return true;
     } else if (g_mode == kHOOK_WATCH_JUMP_ZONE) {
       // low level hooks can report bogus mouse positions that are
@@ -582,7 +582,7 @@ static bool mouseHookHandler(WPARAM wParam, int32_t x, int32_t y, int32_t data)
       }
 
       // relay the event
-      PostThreadMessage(g_threadID, DESKFLOW_MSG_MOUSE_MOVE, x, y);
+      PostThreadMessage(g_threadID, MONOSYNC_MSG_MOUSE_MOVE, x, y);
 
       // if inside and not bogus then eat the event
       return inside && !bogus;
@@ -702,7 +702,7 @@ static LRESULT CALLBACK getMessageHook(int code, WPARAM wParam, LPARAM lParam)
       MSG *msg = reinterpret_cast<MSG *>(lParam);
       if (msg->message == WM_SYSCOMMAND && msg->wParam == SC_SCREENSAVE) {
         // broadcast screen saver started message
-        PostThreadMessage(g_threadID, DESKFLOW_MSG_SCREEN_SAVER, TRUE, 0);
+        PostThreadMessage(g_threadID, MONOSYNC_MSG_SCREEN_SAVER, TRUE, 0);
       }
     }
   }

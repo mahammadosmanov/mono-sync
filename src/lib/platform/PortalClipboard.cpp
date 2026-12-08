@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -24,7 +24,7 @@
 #include <QVarLengthArray>
 #include <QtEndian>
 
-namespace deskflow {
+namespace monosync {
 
 static constexpr int kBmpSignatureSize = 2;
 static constexpr quint32 kBmpFileHeaderSize = 14;
@@ -329,4 +329,4 @@ bool PortalClipboard::readSelectionIntoCache(
   return true;
 }
 
-} // namespace deskflow
+} // namespace monosync

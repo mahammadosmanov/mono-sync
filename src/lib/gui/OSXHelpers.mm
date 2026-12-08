@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2015 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -115,7 +115,7 @@ void macOSNativeHide()
   [[NSApplication sharedApplication] setActivationPolicy:NSApplicationActivationPolicyAccessory];
 }
 
-static NSApplicationTerminateReply deskflow_applicationShouldTerminate(id self, SEL _cmd, NSApplication *sender)
+static NSApplicationTerminateReply monosync_applicationShouldTerminate(id self, SEL _cmd, NSApplication *sender)
 {
   // Don't intercept a system shutdown (or logoff/restart)
   if (!s_isSystemShuttingDown && s_shouldQuit && !s_shouldQuit()) {
@@ -141,9 +141,9 @@ void installQuitHandler(std::function<bool()> shouldQuit)
   Method method = class_getInstanceMethod(cls, selector);
   if (method) {
     s_originalShouldTerminate = method_getImplementation(method);
-    method_setImplementation(method, (IMP)deskflow_applicationShouldTerminate);
+    method_setImplementation(method, (IMP)monosync_applicationShouldTerminate);
   } else {
-    class_addMethod(cls, selector, (IMP)deskflow_applicationShouldTerminate, "l@:@");
+    class_addMethod(cls, selector, (IMP)monosync_applicationShouldTerminate, "l@:@");
   }
 
   // shutdown is also triggered for logout/restart

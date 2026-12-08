@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -13,7 +13,7 @@
 void FileLogOutputterTests::init()
 {
   QVERIFY(m_dir.isValid());
-  m_fileName = m_dir.filePath(QStringLiteral("deskflow.log"));
+  m_fileName = m_dir.filePath(QStringLiteral("monosync.log"));
   QFile::remove(m_fileName);
   QFile::remove(rotatedFileName());
 }

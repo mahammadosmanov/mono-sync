@@ -1,13 +1,6 @@
 name: Native packages
 
 on:
-  push:
-    branches:
-      - codex/deskflow-rebuild
-    paths-ignore:
-      - docs/**
-      - .rps/**
-      - README.md
   workflow_dispatch:
 
 permissions:
@@ -57,7 +50,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           "$env:ChocolateyInstall\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
 
-      - name: Install pinned upstream dependencies
+      - name: Install pinned dependencies
         id: get-deps
         uses: ./.github/actions/install-dependencies
         with:
@@ -98,7 +91,7 @@ jobs:
           cmake -S . -B build
           ${{ matrix.target.generator-args }}
           -DSKIP_BUILD_TESTS=ON
-          -DDESKFLOW_USE_GIT_VERSION=OFF
+          -DMONOSYNC_USE_GIT_VERSION=OFF
           "-DPACKAGE_VERSION_LABEL=0.2.13"
           "-DMACOS_CODESIGN_IDENTITY=${{ env.MACOS_CODESIGN_IDENTITY }}"
           ${{ matrix.target.config-args }}
@@ -110,7 +103,7 @@ jobs:
       - name: Build all targets
         run: cmake --build build --parallel 8
 
-      - name: Run upstream unit tests
+      - name: Run unit tests
         run: ctest --test-dir build/src/unittests --output-on-failure --timeout 120
 
       - name: Show CTest details after failure
