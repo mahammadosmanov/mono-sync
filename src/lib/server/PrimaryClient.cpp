@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -8,12 +8,12 @@
 #include "server/PrimaryClient.h"
 
 #include "base/Log.h"
-#include "deskflow/Computer.h"
+#include "monosync/Computer.h"
 //
 // PrimaryClient
 //
 
-PrimaryClient::PrimaryClient(const std::string &name, deskflow::Computer *computer)
+PrimaryClient::PrimaryClient(const std::string &name, monosync::Computer *computer)
     : BaseClientProxy(name),
       m_computer(computer)
 {

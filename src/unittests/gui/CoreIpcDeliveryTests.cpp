@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
-#include "../deskflow/MockEventQueue.h"
+#include "../monosync/MockEventQueue.h"
 #include "base/Log.h"
 #include "common/CoreIpcPath.h"
 #include "common/VersionInfo.h"
-#include "deskflow/FileTransferProtocol.h"
-#include "deskflow/ipc/CoreIpc.h"
-#include "deskflow/ipc/CoreIpcServer.h"
+#include "monosync/FileTransferProtocol.h"
+#include "monosync/ipc/CoreIpc.h"
+#include "monosync/ipc/CoreIpcServer.h"
 #include "gui/ipc/CoreIpcClient.h"
 
 #include <QCoreApplication>
@@ -71,7 +71,7 @@ void CoreIpcDeliveryTests::authenticatedPeerAvailabilitySurvivesLateGuiAttachmen
 #endif
   RecordingEventQueue events;
   const auto serverName = uniqueIpcServerName();
-  deskflow::core::ipc::CoreIpcServer server(nullptr, &events, serverName);
+  monosync::core::ipc::CoreIpcServer server(nullptr, &events, serverName);
   server.listen();
 
   // Model the network peer becoming available before this GUI process attaches.
@@ -82,15 +82,15 @@ void CoreIpcDeliveryTests::authenticatedPeerAvailabilitySurvivesLateGuiAttachmen
   );
   server.broadcastCommand(QStringLiteral("fileTransfer"), availability);
 
-  deskflow::gui::ipc::CoreIpcClient client(nullptr, serverName);
+  monosync::gui::ipc::CoreIpcClient client(nullptr, serverName);
   client.setExpectedServerProcessId(QCoreApplication::applicationPid());
   QStringList deliveredAvailability;
-  connect(&client, &deskflow::gui::ipc::CoreIpcClient::connected, &client, [&] {
+  connect(&client, &monosync::gui::ipc::CoreIpcClient::connected, &client, [&] {
     if (client.isServerPeerVerified()) {
       client.sendFileTransferMessage(FileTransferProtocol::availabilityRefreshRequest());
     }
   });
-  connect(&client, &deskflow::gui::ipc::CoreIpcClient::commandReceived, &client,
+  connect(&client, &monosync::gui::ipc::CoreIpcClient::commandReceived, &client,
           [&](const QString &command, const QString &args) {
             if (command == QStringLiteral("fileTransfer") && client.isServerPeerVerified()) {
               deliveredAvailability.append(args);
@@ -113,15 +113,15 @@ void CoreIpcDeliveryTests::authenticatedPeerAvailabilitySurvivesLateGuiAttachmen
   client.disconnectFromServer();
   QTRY_VERIFY(!client.isConnected());
 
-  deskflow::gui::ipc::CoreIpcClient wrongPidClient(nullptr, serverName);
+  monosync::gui::ipc::CoreIpcClient wrongPidClient(nullptr, serverName);
   wrongPidClient.setExpectedServerProcessId(QCoreApplication::applicationPid() + 1);
   bool acceptedUnverifiedAvailability = false;
-  connect(&wrongPidClient, &deskflow::gui::ipc::CoreIpcClient::connected, &wrongPidClient, [&] {
+  connect(&wrongPidClient, &monosync::gui::ipc::CoreIpcClient::connected, &wrongPidClient, [&] {
     if (wrongPidClient.isServerPeerVerified()) {
       wrongPidClient.sendFileTransferMessage(FileTransferProtocol::availabilityRefreshRequest());
     }
   });
-  connect(&wrongPidClient, &deskflow::gui::ipc::CoreIpcClient::commandReceived, &wrongPidClient,
+  connect(&wrongPidClient, &monosync::gui::ipc::CoreIpcClient::commandReceived, &wrongPidClient,
           [&](const QString &command, const QString &args) {
             Q_UNUSED(args)
             acceptedUnverifiedAvailability = command == QStringLiteral("fileTransfer") &&

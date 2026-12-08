@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -10,8 +10,8 @@
 
 #include "base/IEventQueue.h"
 #include "base/Log.h"
-#include "deskflow/DeskflowException.h"
-#include "deskflow/ProtocolUtil.h"
+#include "monosync/MonoSyncException.h"
+#include "monosync/ProtocolUtil.h"
 #include "io/IStream.h"
 
 #include <cstring>
@@ -20,7 +20,7 @@
 // ClientProxy1_0
 //
 
-ClientProxy1_0::ClientProxy1_0(const std::string &name, deskflow::IStream *stream, IEventQueue *events)
+ClientProxy1_0::ClientProxy1_0(const std::string &name, monosync::IStream *stream, IEventQueue *events)
     : ClientProxy(name, stream),
       m_events(events)
 {

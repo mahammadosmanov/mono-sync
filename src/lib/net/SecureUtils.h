@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2021 Barrier Contributors
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -11,7 +11,7 @@
 
 #include <openssl/x509.h>
 
-namespace deskflow {
+namespace monosync {
 
 /**
  * @brief formatSSLFingerprint Format an ssl Fingerprint
@@ -28,4 +28,4 @@ Fingerprint sslCertFingerprint(const X509 *cert, QCryptographicHash::Algorithm t
 void generatePemSelfSignedCert(const QString &path, int keyLength = 2048);
 
 QString generateFingerprintArt(const QByteArray &rawDigest);
-} // namespace deskflow
+} // namespace monosync

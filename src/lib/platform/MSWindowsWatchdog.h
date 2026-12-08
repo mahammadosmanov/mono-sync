@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2025 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -141,7 +141,7 @@ private:
   FileLogOutputter &m_fileLogOutputter;
   bool m_foreground = false;
   std::wstring m_activeDesktop = {};
-  std::unique_ptr<deskflow::platform::MSWindowsProcess> m_process;
+  std::unique_ptr<monosync::platform::MSWindowsProcess> m_process;
   std::optional<double> m_nextStartTime = std::nullopt;
   ProcessState m_processState = ProcessState::Idle;
   std::wstring m_command = {};

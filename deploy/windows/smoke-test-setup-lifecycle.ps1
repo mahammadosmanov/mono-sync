@@ -15,29 +15,8 @@ $profileSentinel = Join-Path $profileDir "MonoSync-Setup-Smoke-$([guid]::NewGuid
 $customFile = Join-Path $installDir 'user-owned-smoke-test.txt'
 $startMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Mono Sync'
 $userShortcut = Join-Path $startMenu 'user-owned-smoke-test.lnk'
-$deskflowStartMenu = Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Deskflow'
 $sendToShortcut = Join-Path $env:APPDATA 'Microsoft\Windows\SendTo\Mono Sync.lnk'
 $uninstallKey = 'Registry::HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono Sync'
-$legacyInstallFiles = @(
-  'deskflow.exe',
-  'deskflow-core.exe',
-  'deskflow-daemon.exe',
-  'deskflow-client.exe',
-  'deskflow-server.exe',
-  'translations\deskflow_en.qm',
-  'translations\deskflow_es.qm',
-  'translations\deskflow_it.qm',
-  'translations\deskflow_ja.qm',
-  'translations\deskflow_ko.qm',
-  'translations\deskflow_ru.qm',
-  'translations\deskflow_zh_CN.qm'
-) | ForEach-Object { Join-Path $installDir $_ }
-$legacyShortcuts = @(
-  (Join-Path $startMenu 'Deskflow.lnk'),
-  (Join-Path $startMenu 'Uninstall Deskflow.lnk'),
-  (Join-Path $deskflowStartMenu 'Deskflow.lnk'),
-  (Join-Path $deskflowStartMenu 'Uninstall Deskflow.lnk')
-)
 $sentinel = 'setup-smoke-test-user-profile-preserved'
 $createdProfile = -not (Test-Path -LiteralPath $profileDir)
 $createdProfileFile = -not (Test-Path -LiteralPath $profileFile)
@@ -49,7 +28,7 @@ if (Test-Path -LiteralPath $installDir) {
 if (Test-Path -LiteralPath $uninstallKey) {
   throw "Refusing to overwrite a pre-existing uninstall registration: $uninstallKey"
 }
-if ((Test-Path -LiteralPath $startMenu) -or (Test-Path -LiteralPath $deskflowStartMenu)) {
+if (Test-Path -LiteralPath $startMenu) {
   throw 'Refusing to overwrite a pre-existing Start menu folder.'
 }
 if (Test-Path -LiteralPath $sendToShortcut) {
@@ -58,14 +37,7 @@ if (Test-Path -LiteralPath $sendToShortcut) {
 
 try {
   New-Item -ItemType Directory -Path (Join-Path $installDir 'translations') -Force | Out-Null
-  foreach ($path in $legacyInstallFiles) {
-    New-Item -ItemType File -Path $path -Force | Out-Null
-  }
   New-Item -ItemType Directory -Path $startMenu -Force | Out-Null
-  New-Item -ItemType Directory -Path $deskflowStartMenu -Force | Out-Null
-  foreach ($path in $legacyShortcuts) {
-    Set-Content -LiteralPath $path -Value 'legacy Deskflow shortcut' -NoNewline
-  }
   Set-Content -LiteralPath $userShortcut -Value 'keep user shortcut' -NoNewline
   Set-Content -LiteralPath $customFile -Value $sentinel -NoNewline
 
@@ -91,9 +63,6 @@ try {
   }
   if (-not (Test-Path -LiteralPath $uninstallKey)) {
     throw 'Setup did not create its current-user uninstall registration.'
-  }
-  foreach ($path in $legacyInstallFiles + $legacyShortcuts) {
-    if (Test-Path -LiteralPath $path) { throw "Setup left a legacy Deskflow item behind: $path" }
   }
   if (-not (Test-Path -LiteralPath $userShortcut)) {
     throw 'Setup removed an unrecognized user shortcut.'
@@ -192,7 +161,7 @@ try {
   if ((Get-Content -LiteralPath $profileSentinel -Raw) -ne $sentinel) {
     throw 'Uninstaller changed or removed an unrecognized per-user profile file.'
   }
-  Write-Output 'Setup, locked-file preflight, legacy cleanup, update, and uninstall passed; user profile and unrecognized files/shortcuts were preserved.'
+  Write-Output 'Setup, locked-file preflight, update, and uninstall passed; user profile and unrecognized files/shortcuts were preserved.'
 }
 finally {
   if (Test-Path -LiteralPath (Join-Path $installDir 'Uninstall Mono Sync.exe')) {
@@ -202,7 +171,7 @@ finally {
       Write-Warning "Cleanup uninstaller exited with code $($uninstallProcess.ExitCode)."
     }
   }
-  foreach ($path in $legacyInstallFiles + $legacyShortcuts + @($userShortcut, $customFile)) {
+  foreach ($path in @($userShortcut, $customFile)) {
     if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force }
   }
   if ($createdProfileFile -and (Test-Path -LiteralPath $profileFile)) {
@@ -221,7 +190,7 @@ finally {
     $remaining = @(Get-ChildItem -LiteralPath $installDir -Force)
     if ($remaining.Count -eq 0) { Remove-Item -LiteralPath $installDir -Force }
   }
-  foreach ($folder in @($startMenu, $deskflowStartMenu)) {
+  foreach ($folder in @($startMenu)) {
     if (Test-Path -LiteralPath $folder) {
       $remaining = @(Get-ChildItem -LiteralPath $folder -Force)
       if ($remaining.Count -eq 0) { Remove-Item -LiteralPath $folder -Force }

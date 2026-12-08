@@ -1,19 +1,19 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2015 - 2016 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
 #include "server/ClientProxy1_7.h"
 #include "base/Log.h"
-#include "deskflow/ProtocolUtil.h"
+#include "monosync/ProtocolUtil.h"
 #include "server/Server.h"
 
 //
 // ClientProxy1_7
 //
 
-ClientProxy1_7::ClientProxy1_7(const std::string &name, deskflow::IStream *stream, Server *server, IEventQueue *events)
+ClientProxy1_7::ClientProxy1_7(const std::string &name, monosync::IStream *stream, Server *server, IEventQueue *events)
     : ClientProxy1_6(name, stream, server, events)
 {
   // do nothing

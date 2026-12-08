@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "deskflow/KeyMap.h"
-#include "deskflow/PlatformComputer.h"
+#include "monosync/KeyMap.h"
+#include "monosync/PlatformComputer.h"
 #include "platform/XDGPowerManager.h"
 #include "platform/XWindowsConfig.h"
 
@@ -241,7 +241,7 @@ private:
   int m_xrandrEventBase;
 
   IEventQueue *m_events = nullptr;
-  deskflow::KeyMap m_keyMap;
+  monosync::KeyMap m_keyMap;
 
   // pointer to (singleton) computer.  this is only needed by
   // ioErrorHandler().

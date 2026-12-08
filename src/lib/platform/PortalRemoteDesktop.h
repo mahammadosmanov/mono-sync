@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022 Red Hat, Inc.
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -15,7 +15,7 @@
 
 #include <QByteArray>
 
-namespace deskflow {
+namespace monosync {
 
 class PortalRemoteDesktop
 {
@@ -70,4 +70,4 @@ private:
   guint m_sessionIteration = 0;
 };
 
-} // namespace deskflow
+} // namespace monosync

@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -16,7 +16,7 @@
 #include <Windows.h>
 #endif
 
-namespace deskflow::gui {
+namespace monosync::gui {
 
 const auto kForceDebugMessages = QStringList{
     QStringLiteral("No functional TLS backend was found"), QStringLiteral("No TLS backend is available"),
@@ -104,4 +104,4 @@ void Logger::settingChanged(const QString &key)
   m_guiDebug = Settings::value(Settings::Log::GuiDebug).toBool();
 }
 
-} // namespace deskflow::gui
+} // namespace monosync::gui

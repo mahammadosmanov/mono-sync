@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2022, 2025 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2003 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -25,7 +25,7 @@
 // MSWindowsKeyState
 //
 
-// map virtual keys to deskflow key enumeration
+// map virtual keys to monosync key enumeration
 const KeyID MSWindowsKeyState::s_virtualKey[] = {
     /* 0x000 */ {kKeyNone},             // reserved
     /* 0x001 */ {kKeyNone},             // VK_LBUTTON
@@ -575,7 +575,7 @@ MSWindowsKeyState::MSWindowsKeyState(
 }
 
 MSWindowsKeyState::MSWindowsKeyState(
-    MSWindowsDesks *desks, void *eventTarget, IEventQueue *events, deskflow::KeyMap &keyMap,
+    MSWindowsDesks *desks, void *eventTarget, IEventQueue *events, monosync::KeyMap &keyMap,
     std::vector<std::string> layouts, bool isLangSyncEnabled
 )
     : KeyState(events, keyMap, std::move(layouts), isLangSyncEnabled),
@@ -861,7 +861,7 @@ void MSWindowsKeyState::pollPressedKeys(KeyButtonSet &pressedKeys) const
   }
 }
 
-void MSWindowsKeyState::getKeyMap(deskflow::KeyMap &keyMap)
+void MSWindowsKeyState::getKeyMap(monosync::KeyMap &keyMap)
 {
   // update keyboard groups
   if (getGroups(m_groups)) {
@@ -877,7 +877,7 @@ void MSWindowsKeyState::getKeyMap(deskflow::KeyMap &keyMap)
   memset(m_virtualKeyToButton, 0, sizeof(m_virtualKeyToButton));
   m_keyToVKMap.clear();
 
-  deskflow::KeyMap::KeyItem item;
+  monosync::KeyMap::KeyItem item;
   int32_t numGroups = (int32_t)m_groups.size();
   for (int32_t g = 0; g < numGroups; ++g) {
     item.m_group = g;
@@ -1062,7 +1062,7 @@ void MSWindowsKeyState::getKeyMap(deskflow::KeyMap &keyMap)
         item.m_client = m_buttonToVK[i];
 
         // get flags for modifier keys
-        deskflow::KeyMap::initModifierKey(item);
+        monosync::KeyMap::initModifierKey(item);
 
         if (item.m_id == 0) {
           // translate virtual key to a character with and without
@@ -1301,7 +1301,7 @@ UINT MSWindowsKeyState::mapButtonToVirtualKey(KeyButton button) const
 }
 
 KeyID MSWindowsKeyState::getIDForKey(
-    deskflow::KeyMap::KeyItem &item, KeyButton button, UINT virtualKey, PBYTE keyState, HKL hkl
+    monosync::KeyMap::KeyItem &item, KeyButton button, UINT virtualKey, PBYTE keyState, HKL hkl
 ) const
 {
   WCHAR unicode[2];
@@ -1320,7 +1320,7 @@ KeyID MSWindowsKeyState::getIDForKey(
     // as an alternative, we could use the returned
     // buffer in unicode to look at the dead key character
     // and not rely on getDeadKey to provide the mapping
-    return deskflow::KeyMap::getDeadKey(id);
+    return monosync::KeyMap::getDeadKey(id);
   }
   default:
   case 0:
@@ -1338,7 +1338,7 @@ KeyID MSWindowsKeyState::getIDForKey(
   }
 }
 
-void MSWindowsKeyState::addKeyEntry(deskflow::KeyMap &keyMap, deskflow::KeyMap::KeyItem &item)
+void MSWindowsKeyState::addKeyEntry(monosync::KeyMap &keyMap, monosync::KeyMap::KeyItem &item)
 {
   keyMap.addKeyEntry(item);
   if (item.m_group == 0) {

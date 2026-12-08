@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "deskflow/MouseTypes.h"
-#include "deskflow/OptionTypes.h"
+#include "monosync/MouseTypes.h"
+#include "monosync/OptionTypes.h"
 #include "mt/CondVar.h"
 #include "mt/Mutex.h"
 
@@ -35,9 +35,9 @@ desk at a time, you can't switch desks if the thread has any hooks
 installed or owns any windows, windows cannot exist on multiple
 desks at once, etc.  Basically, they're useless except for running
 the login window or the screensaver, which is what they're used
-for.  Deskflow must deal with them mainly because of the login
+for.  Mono Sync must deal with them mainly because of the login
 window and screensaver but users can create their own desks and
-deskflow should work on those too.
+monosync should work on those too.
 
 This class encapsulates all the desk nastiness.  Clients of this
 object don't have to know anything about desks.

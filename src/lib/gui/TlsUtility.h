@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -9,7 +9,7 @@
 
 #include <common/Settings.h>
 
-namespace deskflow::gui::TlsUtility {
+namespace monosync::gui::TlsUtility {
 
 bool generateCertificate();
 
@@ -41,4 +41,4 @@ int getCertKeyLength(const QString &certPath = Settings::value(Settings::Securit
 // clang-format off
   QByteArray certFingerprint(const QString &certPath = Settings::value(Settings::Security::Certificate).toString());
 // clang-format on
-} // namespace deskflow::gui::TlsUtility
+} // namespace monosync::gui::TlsUtility

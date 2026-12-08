@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -81,7 +81,7 @@ KeyID OSXKeyLayoutResource::getKey(uint32_t table, uint32_t button) const
     if (status != noErr || spaceCount != 1) {
       return kKeyNone;
     }
-    return deskflow::KeyMap::getDeadKey(unicharToKeyID(spaceChars[0]));
+    return monosync::KeyMap::getDeadKey(unicharToKeyID(spaceChars[0]));
   }
 
   // no support for multi-character output (matches the uchr parser).

@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2005 Chris Schoeneman
@@ -9,9 +9,9 @@
 #pragma once
 
 #include "base/DirectionTypes.h"
-#include "deskflow/IPlatformComputer.h"
-#include "deskflow/KeyTypes.h"
-#include "deskflow/MouseTypes.h"
+#include "monosync/IPlatformComputer.h"
+#include "monosync/KeyTypes.h"
+#include "monosync/MouseTypes.h"
 
 #include <set>
 

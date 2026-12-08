@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Chris Rizzitello <sithlord48@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -27,12 +27,12 @@ private Q_SLOTS:
   void has_withFormatAdded();
   void has_withNoFormatAdded();
   void getNonEmptyText();
-  void isOwnedByDeskflow();
+  void isOwnedByMonoSync();
   void normalisesMalformedMacBitmap();
   void preservesHealthyMacV5Bitmap();
 
 private:
   Log m_log;
-  const std::string m_testString = "deskflow test string";
+  const std::string m_testString = "monosync test string";
   const std::string m_testString2 = "Another String";
 };

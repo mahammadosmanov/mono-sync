@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2024, 2026 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022, 2026 Red Hat, Inc.
@@ -12,9 +12,9 @@
 #include "base/Log.h"
 #include "common/Constants.h"
 #include "common/Settings.h"
-#include "deskflow/App.h"
-#include "deskflow/IComputer.h"
-#include "deskflow/OptionTypes.h"
+#include "monosync/App.h"
+#include "monosync/IComputer.h"
+#include "monosync/OptionTypes.h"
 #include "platform/EiClipboard.h"
 #include "platform/EiEventQueueBuffer.h"
 #include "platform/EiKeyState.h"
@@ -37,7 +37,7 @@ struct ScrollRemainder
   double y;
 };
 
-namespace deskflow {
+namespace monosync {
 
 EiComputer::EiComputer(bool isPrimary, IEventQueue *events, bool usePortal)
     : PlatformComputer{events},
@@ -371,7 +371,7 @@ void EiComputer::fakeMouseWheel(ScrollDelta delta) const
     return;
 
   delta = applyScrollModifier(delta);
-  // libei and deskflow seem to use opposite directions, so we have
+  // libei and monosync seem to use opposite directions, so we have
   // to send EI the opposite of the value received if we want to remain
   // compatible with other platforms (including X11).
   ensureEmulating();
@@ -839,7 +839,7 @@ void EiComputer::onPointerScrollEvent(ei_event *event)
   double fullClicksX = std::trunc(accX);
   double fullClicksY = std::trunc(accY);
 
-  // libei and deskflow seem to use opposite directions, so we have
+  // libei and monosync seem to use opposite directions, so we have
   // to send the opposite of the value reported by EI if we want to
   // remain compatible with other platforms (including X11).
   if (fullClicksX != 0 || fullClicksY != 0) {
@@ -859,7 +859,7 @@ void EiComputer::onPointerScrollEvent(ei_event *event)
 
 void EiComputer::onPointerScrollDiscreteEvent(ei_event *event)
 {
-  // both libei and deskflow use multiples of 120 to represent
+  // both libei and monosync use multiples of 120 to represent
   // one scroll wheel click event
 
   assert(m_isPrimary);
@@ -884,7 +884,7 @@ void EiComputer::onPointerScrollDiscreteEvent(ei_event *event)
   remainder->x = ax - cx;
   remainder->y = ay - cy;
 
-  // libei and deskflow seem to use opposite directions, so we have
+  // libei and monosync seem to use opposite directions, so we have
   // to send the opposite of the value reported by EI if we want to
   // remain compatible with other platforms (including X11).
   if (cx != 0 || cy != 0)
@@ -996,7 +996,7 @@ void EiComputer::handleSystemEvent(const Event &)
       // so by the time we get here our EiComputer should be in a neutral state.
       //
       // We must release the xdg-portal InputCapture in case it is still active
-      // so that the cursor is usable and not stuck on the deskflow server.
+      // so that the cursor is usable and not stuck on the monosync server.
       LOG_WARN("disconnected from eis, will afterwards commence attempt to reconnect");
       if (m_isPrimary) {
         LOG_DEBUG("re-allocating portal input capture connection and releasing active captures");
@@ -1143,4 +1143,4 @@ const std::vector<PortalGlobalShortcuts::HotKey> EiComputer::HotKeySet::getPorta
 }
 #endif
 
-} // namespace deskflow
+} // namespace monosync

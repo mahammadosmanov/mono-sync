@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2024, 2026 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022, 2026 Red Hat, Inc.
@@ -12,7 +12,7 @@
 #include "base/Log.h"
 #include "base/TMethodJob.h"
 #include "common/Settings.h"
-#include "deskflow/ClipboardTypes.h"
+#include "monosync/ClipboardTypes.h"
 #include "platform/EiClipboard.h"
 
 #ifdef HAVE_LIBPORTAL_CLIPBOARD
@@ -34,7 +34,7 @@
 #include <QImage>
 #include <QtEndian>
 
-namespace deskflow {
+namespace monosync {
 
 const char *PortalInputCapture::barrierSideName(BarrierSide side)
 {
@@ -445,8 +445,8 @@ PortalInputCapture::mapPortalActivationToComputerPosition(guint barrierId, doubl
     y = std::clamp(y, zoneTop, zoneBottom);
   }
 
-  // The portal reports per-output zones, while Deskflow models the whole computer as one computer.
-  // Use the activated barrier to preserve the intended switch direction in Deskflow's aggregate coordinates.
+  // The portal reports per-output zones, while Mono Sync models the whole computer as one computer.
+  // Use the activated barrier to preserve the intended switch direction in Mono Sync's aggregate coordinates.
   using enum BarrierSide;
   switch (it->side) {
   case Left:
@@ -879,4 +879,4 @@ void PortalInputCapture::glibThread(const void *)
   LOG_DEBUG("shutting down glib thread");
 }
 
-} // namespace deskflow
+} // namespace monosync

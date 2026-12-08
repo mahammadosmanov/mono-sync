@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022 Red Hat, Inc.
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "deskflow/KeyState.h"
+#include "monosync/KeyState.h"
 #include "platform/EiComputer.h"
 
 #include <xkbcommon/xkbcommon.h>
@@ -16,7 +16,7 @@ struct xkb_context;
 struct xkb_keymap;
 struct xkb_state;
 
-namespace deskflow {
+namespace monosync {
 
 /// A key state for Ei
 class EiKeyState : public KeyState
@@ -54,4 +54,4 @@ private:
   xkb_state *m_xkbState = nullptr;
 };
 
-} // namespace deskflow
+} // namespace monosync

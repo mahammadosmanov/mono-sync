@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -11,7 +11,7 @@
 
 #include <string>
 
-namespace deskflow::platform {
+namespace monosync::platform {
 
 namespace { // NOSONAR -- Deliberate anonymous
 const auto kDefaultShutdownTimeout = 10;
@@ -56,4 +56,4 @@ private:
   BOOL m_createProcessResult = FALSE;
 };
 
-} // namespace deskflow::platform
+} // namespace monosync::platform

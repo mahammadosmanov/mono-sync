@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2005 Chris Schoeneman
@@ -9,7 +9,7 @@
 #include "server/InputFilter.h"
 #include "base/EventQueue.h"
 #include "base/Log.h"
-#include "deskflow/KeyMap.h"
+#include "monosync/KeyMap.h"
 #include "server/PrimaryClient.h"
 #include "server/Server.h"
 
@@ -64,7 +64,7 @@ InputFilter::Condition *InputFilter::KeystrokeCondition::clone() const
 
 std::string InputFilter::KeystrokeCondition::format() const
 {
-  return deskflow::string::sprintf("keystroke(%s)", deskflow::KeyMap::formatKey(m_key, m_mask).c_str());
+  return monosync::string::sprintf("keystroke(%s)", monosync::KeyMap::formatKey(m_key, m_mask).c_str());
 }
 
 InputFilter::FilterStatus InputFilter::KeystrokeCondition::match(const Event &event)
@@ -133,11 +133,11 @@ InputFilter::Condition *InputFilter::MouseButtonCondition::clone() const
 
 std::string InputFilter::MouseButtonCondition::format() const
 {
-  std::string key = deskflow::KeyMap::formatKey(kKeyNone, m_mask);
+  std::string key = monosync::KeyMap::formatKey(kKeyNone, m_mask);
   if (!key.empty()) {
     key += "+";
   }
-  return deskflow::string::sprintf("mousebutton(%s%d)", key.c_str(), m_button);
+  return monosync::string::sprintf("mousebutton(%s%d)", key.c_str(), m_button);
 }
 
 InputFilter::FilterStatus InputFilter::MouseButtonCondition::match(const Event &event)
@@ -181,7 +181,7 @@ InputFilter::Condition *InputFilter::ComputerConnectedCondition::clone() const
 
 std::string InputFilter::ComputerConnectedCondition::format() const
 {
-  return deskflow::string::sprintf("connect(%s)", m_computer.c_str());
+  return monosync::string::sprintf("connect(%s)", m_computer.c_str());
 }
 
 InputFilter::FilterStatus InputFilter::ComputerConnectedCondition::match(const Event &event)
@@ -221,7 +221,7 @@ std::string InputFilter::LockCursorToComputerAction::format() const
 {
   static const char *s_mode[] = {"off", "on", "toggle"};
 
-  return deskflow::string::sprintf("lockCursorToScreen(%s)", s_mode[m_mode]);
+  return monosync::string::sprintf("lockCursorToScreen(%s)", s_mode[m_mode]);
 }
 
 void InputFilter::LockCursorToComputerAction::perform(const Event &event)
@@ -257,7 +257,7 @@ std::string InputFilter::RestartServer::format() const
 {
   static const char *s_mode[] = {"restart"};
 
-  return deskflow::string::sprintf("restartServer(%s)", s_mode[m_mode]);
+  return monosync::string::sprintf("restartServer(%s)", s_mode[m_mode]);
 }
 
 void InputFilter::RestartServer::perform(const Event &)
@@ -285,7 +285,7 @@ InputFilter::Action *InputFilter::SwitchToComputerAction::clone() const
 
 std::string InputFilter::SwitchToComputerAction::format() const
 {
-  return deskflow::string::sprintf("switchToScreen(%s)", m_computer.c_str());
+  return monosync::string::sprintf("switchToScreen(%s)", m_computer.c_str());
 }
 
 void InputFilter::SwitchToComputerAction::perform(const Event &event)
@@ -326,7 +326,7 @@ std::string InputFilter::SwitchInDirectionAction::format() const
 {
   static const char *s_names[] = {"", "left", "right", "up", "down"};
 
-  return deskflow::string::sprintf("switchInDirection(%s)", s_names[static_cast<int>(m_direction)]);
+  return monosync::string::sprintf("switchInDirection(%s)", s_names[static_cast<int>(m_direction)]);
 }
 
 void InputFilter::SwitchInDirectionAction::perform(const Event &event)
@@ -399,9 +399,9 @@ std::string InputFilter::KeyboardBroadcastAction::format() const
   static const char *s_name = "keyboardBroadcast";
 
   if (m_computers.empty() || m_computers[0] == '*') {
-    return deskflow::string::sprintf("%s(%s)", s_name, s_mode[m_mode]);
+    return monosync::string::sprintf("%s(%s)", s_name, s_mode[m_mode]);
   } else {
-    return deskflow::string::sprintf(
+    return monosync::string::sprintf(
         "%s(%s,%.*s)", s_name, s_mode[m_mode], static_cast<int>(m_computers.size() >= 2 ? m_computers.size() - 2 : 0),
         m_computers.c_str() + 1
     );
@@ -461,16 +461,16 @@ std::string InputFilter::KeystrokeAction::format() const
   const char *type = formatName();
 
   if (m_keyInfo->m_computers[0] == '\0') {
-    return deskflow::string::sprintf(
-        "%s(%s)", type, deskflow::KeyMap::formatKey(m_keyInfo->m_key, m_keyInfo->m_mask).c_str()
+    return monosync::string::sprintf(
+        "%s(%s)", type, monosync::KeyMap::formatKey(m_keyInfo->m_key, m_keyInfo->m_mask).c_str()
     );
   } else if (m_keyInfo->m_computers[0] == '*') {
-    return deskflow::string::sprintf(
-        "%s(%s,*)", type, deskflow::KeyMap::formatKey(m_keyInfo->m_key, m_keyInfo->m_mask).c_str()
+    return monosync::string::sprintf(
+        "%s(%s,*)", type, monosync::KeyMap::formatKey(m_keyInfo->m_key, m_keyInfo->m_mask).c_str()
     );
   } else {
-    return deskflow::string::sprintf(
-        "%s(%s,%s)", type, deskflow::KeyMap::formatKey(m_keyInfo->m_key, m_keyInfo->m_mask).c_str(),
+    return monosync::string::sprintf(
+        "%s(%s,%s)", type, monosync::KeyMap::formatKey(m_keyInfo->m_key, m_keyInfo->m_mask).c_str(),
         m_keyInfo->m_computers.c_str()
     );
   }
@@ -522,8 +522,8 @@ std::string InputFilter::MouseButtonAction::format() const
 {
   const char *type = formatName();
 
-  std::string key = deskflow::KeyMap::formatKey(kKeyNone, m_buttonInfo.m_mask);
-  return deskflow::string::sprintf("%s(%s%s%d)", type, key.c_str(), key.empty() ? "" : "+", m_buttonInfo.m_button);
+  std::string key = monosync::KeyMap::formatKey(kKeyNone, m_buttonInfo.m_mask);
+  return monosync::string::sprintf("%s(%s%s%d)", type, key.c_str(), key.empty() ? "" : "+", m_buttonInfo.m_button);
 }
 
 void InputFilter::MouseButtonAction::perform(const Event &event)

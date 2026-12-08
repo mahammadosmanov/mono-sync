@@ -65,9 +65,7 @@ preflight_silent_locked:
 preflight_done:
   SetOverwrite on
   SetOutPath "$TEMP"
-  !include "${LEGACY_FILE_LIST}"
   RMDir "$INSTDIR\translations"
-  RMDir "$SMPROGRAMS\Deskflow"
   SetOutPath "$INSTDIR"
   File /r "${PAYLOAD_DIR}\*.*"
   WriteUninstaller "$INSTDIR\${UNINSTALLER}"
@@ -86,23 +84,6 @@ preflight_done:
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
 SectionEnd
-
-Function RemoveLegacyFile
-  Exch $0
-  IfFileExists "$0" remove_legacy_file
-  Goto remove_legacy_done
-remove_legacy_file:
-  ClearErrors
-  Delete "$0"
-  IfErrors remove_legacy_failed
-  Goto remove_legacy_done
-remove_legacy_failed:
-  MessageBox MB_ICONSTOP|MB_OK "Close any running Deskflow or Mono Sync windows, then run setup again. No administrator access is needed."
-  Abort
-remove_legacy_done:
-  Pop $0
-FunctionEnd
-
 Function ProbeInstalledFile
   Exch $0
   Push $1

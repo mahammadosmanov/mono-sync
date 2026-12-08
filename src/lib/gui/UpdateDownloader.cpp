@@ -14,7 +14,7 @@
 #include <QNetworkRequest>
 #include <QStandardPaths>
 
-#include "deskflow/FileTransferReceiver.h"
+#include "monosync/FileTransferReceiver.h"
 
 UpdateDownloader::UpdateDownloader(QObject *parent) : QObject(parent), m_network{new QNetworkAccessManager(this)}
 {

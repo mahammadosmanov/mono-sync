@@ -39,12 +39,12 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# Mono Sync product version; the upstream source version is recorded separately.
-set(DESKFLOW_VERSION_MAJOR 0)
-set(DESKFLOW_VERSION_MINOR 2)
-set(DESKFLOW_VERSION_PATCH 13)
-set(DESKFLOW_VERSION_TWEAK 0)
-option(DESKFLOW_USE_GIT_VERSION "Derive the project version from Git tags" OFF)
+# Mono Sync product version.
+set(MONOSYNC_VERSION_MAJOR 0)
+set(MONOSYNC_VERSION_MINOR 2)
+set(MONOSYNC_VERSION_PATCH 13)
+set(MONOSYNC_VERSION_TWEAK 0)
+option(MONOSYNC_USE_GIT_VERSION "Derive the project version from Git tags" OFF)
 
 # Keep the pinned source version by default; opt into Git tags for release builds.
 if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
@@ -56,7 +56,7 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
       OUTPUT_VARIABLE GIT_SHA_SHORT
       ERROR_QUIET OUTPUT_STRIP_TRAILING_WHITESPACE
     )
-    if(DESKFLOW_USE_GIT_VERSION)
+    if(MONOSYNC_USE_GIT_VERSION)
       execute_process(
         COMMAND ${GIT_EXECUTABLE} describe --long --match v* --always
         WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
@@ -72,12 +72,12 @@ if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/.git)
         string(REPLACE "-" "" PATCH "${PATCH}")
         string(REGEX MATCH \-[0-9]+\- TWEAK ${GITREV})
         string(REPLACE "-" "" TWEAK "${TWEAK}")
-        set(DESKFLOW_VERSION_MAJOR ${MAJOR})
-        set(DESKFLOW_VERSION_MINOR ${MINOR})
-        set(DESKFLOW_VERSION_PATCH ${PATCH})
-        set(DESKFLOW_VERSION_TWEAK ${TWEAK})
+        set(MONOSYNC_VERSION_MAJOR ${MAJOR})
+        set(MONOSYNC_VERSION_MINOR ${MINOR})
+        set(MONOSYNC_VERSION_PATCH ${PATCH})
+        set(MONOSYNC_VERSION_TWEAK ${TWEAK})
       else()
-        set(DESKFLOW_VERSION_TWEAK "9999")
+        set(MONOSYNC_VERSION_TWEAK "9999")
       endif()
       unset(GITREV)
     endif()
@@ -95,7 +95,7 @@ endif()
 #Define our project
 project(
   mono-sync
-  VERSION "${DESKFLOW_VERSION_MAJOR}.${DESKFLOW_VERSION_MINOR}.${DESKFLOW_VERSION_PATCH}.${DESKFLOW_VERSION_TWEAK}"
+  VERSION "${MONOSYNC_VERSION_MAJOR}.${MONOSYNC_VERSION_MINOR}.${MONOSYNC_VERSION_PATCH}.${MONOSYNC_VERSION_TWEAK}"
   DESCRIPTION "Keyboard, mouse, and file sharing utility"
   HOMEPAGE_URL "https://github.com/mahammadosmanov/mono-sync"
   LANGUAGES C CXX
@@ -110,10 +110,10 @@ set(CMAKE_PROJECT_CONTACT "https://github.com/mahammadosmanov/mono-sync")
 set(CMAKE_PROJECT_REV_FQDN "dev.monosync.app")
 
 #Unset the vars used in the project call
-unset(DESKFLOW_VERSION_MAJOR)
-unset(DESKFLOW_VERSION_MINOR)
-unset(DESKFLOW_VERSION_PATCH)
-unset(DESKFLOW_VERSION_TWEAK)
+unset(MONOSYNC_VERSION_MAJOR)
+unset(MONOSYNC_VERSION_MINOR)
+unset(MONOSYNC_VERSION_PATCH)
+unset(MONOSYNC_VERSION_TWEAK)
 
 message(STATUS "Building ${CMAKE_PROJECT_NAME}-${CMAKE_PROJECT_VERSION}")
 

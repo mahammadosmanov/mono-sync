@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -17,7 +17,7 @@
 #include <QPushButton>
 #include <memory>
 
-namespace deskflow::gui::messages {
+namespace monosync::gui::messages {
 
 struct Errors
 {
@@ -258,4 +258,4 @@ bool showDaemonOffline(QWidget *parent)
   return true;
 }
 
-} // namespace deskflow::gui::messages
+} // namespace monosync::gui::messages

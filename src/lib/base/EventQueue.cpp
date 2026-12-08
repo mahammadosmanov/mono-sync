@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -185,7 +185,7 @@ bool EventQueue::dispatchEvent(const Event &event)
     return false;
 #if defined(__APPLE__)
   };
-  return deskflow::runInAutoReleasePool(dispatch);
+  return monosync::runInAutoReleasePool(dispatch);
 #endif
 }
 

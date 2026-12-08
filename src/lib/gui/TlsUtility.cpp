@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -15,7 +15,7 @@
 #include <QSslKey>
 #include <QString>
 
-namespace deskflow::gui::TlsUtility {
+namespace monosync::gui::TlsUtility {
 
 bool isEnabled()
 {
@@ -115,7 +115,7 @@ bool generateCertificate()
   }
 
   try {
-    deskflow::generatePemSelfSignedCert(certPath, keyLength);
+    monosync::generatePemSelfSignedCert(certPath, keyLength);
   } catch (const std::exception &e) {
     qCritical() << "failed to generate self-signed pem cert:" << e.what();
     return false;
@@ -124,4 +124,4 @@ bool generateCertificate()
   return true;
 }
 
-} // namespace deskflow::gui::TlsUtility
+} // namespace monosync::gui::TlsUtility

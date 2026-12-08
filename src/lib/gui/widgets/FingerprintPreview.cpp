@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -40,7 +40,7 @@ FingerprintPreview::FingerprintPreview(
   }
 
   int artPadding = 48;
-  if (deskflow::platform::isMac())
+  if (monosync::platform::isMac())
     artPadding = 32;
   setFixedSize(m_lblArt->width() + artPadding, height());
 }
@@ -72,13 +72,13 @@ QLayout *FingerprintPreview::sha256Layout(const Fingerprint &fingerprint, const 
   labelTitle->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
   labelTitle->setVisible(!titleText.isEmpty());
 
-  m_lblHash = new QLabel(deskflow::formatSSLFingerprintColumns(fingerprint.data), this);
+  m_lblHash = new QLabel(monosync::formatSSLFingerprintColumns(fingerprint.data), this);
   m_lblHash->setAlignment(Qt::AlignVCenter | Qt::AlignHCenter);
   m_lblHash->setTextInteractionFlags(Qt::TextSelectableByMouse);
   m_lblHash->setVisible(hashMode);
   m_lblHash->setFont(fixedFont());
 
-  m_lblArt = new QLabel(deskflow::generateFingerprintArt(fingerprint.data), this);
+  m_lblArt = new QLabel(monosync::generateFingerprintArt(fingerprint.data), this);
   m_lblArt->setAlignment(Qt::AlignVCenter | Qt::AlignHCenter);
   m_lblArt->setTextInteractionFlags(Qt::TextSelectableByMouse);
   m_lblArt->setVisible(!hashMode);

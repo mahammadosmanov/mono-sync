@@ -12,8 +12,8 @@ Branch: `feat/file-transfer-ux`. Five phases, done in order, one commit per phas
   ```
 
   Add `-R TestName` to run one test. `OSXKeyStateTests` is flaky and unrelated; rerun once if it is the only failure. Baseline is 37/37 passing.
-- A phase is done only when the build succeeds, all tests pass, and the new test for that phase exists and passes. If you add or remove a `.cpp`/`.h`, add it to the matching `CMakeLists.txt` (`src/lib/gui/CMakeLists.txt`, `src/unittests/gui/CMakeLists.txt`, `src/unittests/deskflow/CMakeLists.txt`) by copying the pattern of a neighbouring entry.
-- Do not change: product version numbers, `.github/`, `translations/*.ts`, `docs/UPSTREAM.md`, license headers of existing files, anything under `.rps/`. New files get the same 4-line SPDX header as `src/lib/gui/OutgoingFileWorker.h`.
+- A phase is done only when the build succeeds, all tests pass, and the new test for that phase exists and passes. If you add or remove a `.cpp`/`.h`, add it to the matching `CMakeLists.txt` (`src/lib/gui/CMakeLists.txt`, `src/unittests/gui/CMakeLists.txt`, `src/unittests/monosync/CMakeLists.txt`) by copying the pattern of a neighbouring entry.
+- Do not change: product version numbers, `.github/`, `translations/*.ts`, license headers of existing files, anything under `.rps/`. New files get the same 4-line SPDX header as `src/lib/gui/OutgoingFileWorker.h`.
 - Never weaken these invariants: file transfer only with an authenticated TLS peer; receiver consent before any byte is written (explicit accept, global auto-accept, or per-peer trust); SHA-256 and size verified before the file is published; existing files never overwritten; `FileTransferReceiver::isSafeFileName` applied to every incoming name; all bounded reads stay bounded.
 - All user-visible strings go through `tr()`. Plain wording, sentence case, no emoji, no decorative labels.
 - Use the system palette (`palette()` roles) for all colours so light and dark mode both work. No hard-coded colours, no gradients, no custom fonts.
@@ -136,7 +136,7 @@ Two changes, each gated on the negotiated protocol minor version. With a 1.9 pee
 
 ### 4.0 Negotiation
 
-- `kProtocolMinorVersion` 9 -> 10 in `src/lib/deskflow/ProtocolTypes.h`.
+- `kProtocolMinorVersion` 9 -> 10 in `src/lib/monosync/ProtocolTypes.h`.
 - `ClientProxyUnknown::initProxy`: add `case 10` that creates the same `ClientProxy1_9` with an extra constructor argument `bool fastFileTransfer = true` (default `false`, so `case 9` is unchanged).
 - `Client::setupComputer`: add `case 10` that creates `ServerProxy1_9` with the same extra argument.
 - Both proxies pass the flag to `FileTransferProtocol` (new constructor parameter `bool fast = false`, placed last).
@@ -198,13 +198,13 @@ Commit 4.0+4a and 4b as two commits if 4a is green on its own.
 
 ### 5a Second-instance hand-off (all platforms; this is what Windows "Send to" uses)
 
-- `src/apps/deskflow-gui/deskflow-gui.cpp`: positional arguments are file paths. When another instance is running (the `!sharedMemory.create(1)` branch), open the local socket `ReadWrite`, write each absolute path that is an existing regular file as a UTF-8 line, flush, `waitForBytesWritten(1000)`, then disconnect. With no paths the behaviour is unchanged.
+- `src/apps/monosync-gui/monosync-gui.cpp`: positional arguments are file paths. When another instance is running (the `!sharedMemory.create(1)` branch), open the local socket `ReadWrite`, write each absolute path that is an existing regular file as a UTF-8 line, flush, `waitForBytesWritten(1000)`, then disconnect. With no paths the behaviour is unchanged.
 - `MainWindow`: on `m_guiDupeChecker` `newConnection`, take the socket, keep calling `showAndActivate` only when no paths arrive, and read lines for at most 2 seconds and at most 64 KiB total and 100 paths. For each line: must be an absolute path, `QFileInfo(path).isFile()`; collect and call `queueFilesToSend(paths)`. Ignore everything else. This socket is a trust boundary: never execute, open or display the content beyond treating it as a candidate path to send, and the normal peer picker and peer-ready checks still apply.
 - When the first instance itself is started with paths, queue them once a peer becomes available is out of scope; show the status-bar message "Connect to a peer, then send the file again." instead.
 
 ### 5b macOS Dock drop
 
-- In the plist template used for the GUI bundle (`src/apps/res/deskflow.plist.in`, check `src/apps/deskflow-gui/CMakeLists.txt` to confirm which template generates `MonoSync.plist`), add `CFBundleDocumentTypes` with one entry: `CFBundleTypeName` "File", `CFBundleTypeRole` "Viewer", `LSHandlerRank` "None", `LSItemContentTypes` [`public.data`]. `LSHandlerRank` "None" keeps Mono Sync from becoming a default opener.
+- In the plist template used for the GUI bundle (`src/apps/res/monosync.plist.in`, check `src/apps/monosync-gui/CMakeLists.txt` to confirm which template generates `MonoSync.plist`), add `CFBundleDocumentTypes` with one entry: `CFBundleTypeName` "File", `CFBundleTypeRole` "Viewer", `LSHandlerRank` "None", `LSItemContentTypes` [`public.data`]. `LSHandlerRank` "None" keeps Mono Sync from becoming a default opener.
 - `MainWindow`: `qApp->installEventFilter(this)` and handle `QEvent::FileOpen` (`QFileOpenEvent::file()`) by calling `queueFilesToSend({path})` after the same `isFile` check. Batch several events arriving within 200 ms into one call with a single-shot `QTimer`.
 
 ### 5c Windows "Send to" shortcut

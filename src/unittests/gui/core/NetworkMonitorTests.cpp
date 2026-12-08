@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Chris Rizzitello <sithlord48@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -10,7 +10,7 @@
 
 #include <QSignalSpy>
 
-using namespace deskflow::gui;
+using namespace monosync::gui;
 void NetworkMonitorTests::testVirtualInterface()
 {
   QVERIFY(NetworkMonitor::isVirtualInterface(QStringLiteral("vboxnet0")));

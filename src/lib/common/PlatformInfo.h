@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -10,7 +10,7 @@
 #include <QFileInfo>
 #include <QSysInfo>
 
-namespace deskflow::platform {
+namespace monosync::platform {
 
 inline bool isWayland()
 {
@@ -62,4 +62,4 @@ inline bool isSandboxed()
   return isFlatpak() || isSnap();
 }
 
-} // namespace deskflow::platform
+} // namespace monosync::platform

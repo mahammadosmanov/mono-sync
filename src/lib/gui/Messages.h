@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -13,7 +13,7 @@
 
 class QWidget;
 
-namespace deskflow::gui::messages {
+namespace monosync::gui::messages {
 
 void messageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg);
 
@@ -31,4 +31,4 @@ bool showUpdateCheckOption(QWidget *parent);
 
 bool showDaemonOffline(QWidget *parent);
 
-} // namespace deskflow::gui::messages
+} // namespace monosync::gui::messages

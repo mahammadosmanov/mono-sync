@@ -6,13 +6,13 @@
 
 #include "client/ServerProxy1_9.h"
 
-#include "deskflow/ProtocolTypes.h"
-#include "deskflow/ipc/CoreIpc.h"
+#include "monosync/ProtocolTypes.h"
+#include "monosync/ipc/CoreIpc.h"
 #include "io/IStream.h"
 
 #include <cstring>
 
-ServerProxy1_9::ServerProxy1_9(Client *client, deskflow::IStream *stream, IEventQueue *events, bool fastFileTransfer)
+ServerProxy1_9::ServerProxy1_9(Client *client, monosync::IStream *stream, IEventQueue *events, bool fastFileTransfer)
     : ServerProxy1_8(client, stream, events),
       m_fileTransfer(
           stream, stream->isPeerAuthenticated(), QStringLiteral("server"),

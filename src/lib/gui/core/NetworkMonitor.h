@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -11,7 +11,7 @@
 #include <QObject>
 
 class QTimer;
-namespace deskflow::gui {
+namespace monosync::gui {
 
 /**
  * @brief Monitor network activity changes and provide IP address updates
@@ -90,4 +90,4 @@ private:
   bool m_isMonitoring = false; ///< Flag indicating if monitoring is active
 };
 
-} // namespace deskflow::gui
+} // namespace monosync::gui

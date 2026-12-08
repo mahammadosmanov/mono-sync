@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -10,9 +10,9 @@
 
 #include "base/IEventQueue.h"
 #include "common/KeyboardModifier.h"
-#include "deskflow/KeyMap.h"
-#include "deskflow/KeyTypes.h"
-#include "deskflow/OptionTypes.h"
+#include "monosync/KeyMap.h"
+#include "monosync/KeyTypes.h"
+#include "monosync/OptionTypes.h"
 #include "net/SocketException.h"
 #include "server/Server.h"
 
@@ -21,9 +21,9 @@
 #include <istream>
 #include <ostream>
 
-using namespace deskflow::string;
+using namespace monosync::string;
 
-namespace deskflow::server {
+namespace monosync::server {
 //
 // Config
 //
@@ -190,9 +190,9 @@ bool Config::disconnect(const std::string &srcName, Direction srcSide, float pos
   return true;
 }
 
-void Config::setDeskflowAddress(const NetworkAddress &addr)
+void Config::setMonoSyncAddress(const NetworkAddress &addr)
 {
-  m_deskflowAddress = addr;
+  m_monosyncAddress = addr;
 }
 
 bool Config::addOption(const std::string &name, OptionID option, OptionValue value)
@@ -365,9 +365,9 @@ Config::link_const_iterator Config::endNeighbor(const std::string &srcName) cons
   return index->second.end();
 }
 
-const NetworkAddress &Config::getDeskflowAddress() const
+const NetworkAddress &Config::getMonoSyncAddress() const
 {
-  return m_deskflowAddress;
+  return m_monosyncAddress;
 }
 
 const Config::ScreenOptions *Config::getOptions(const std::string &name) const
@@ -394,7 +394,7 @@ bool Config::hasLockToComputerAction() const
 
 bool Config::operator==(const Config &x) const
 {
-  if (m_deskflowAddress != x.m_deskflowAddress) {
+  if (m_monosyncAddress != x.m_monosyncAddress) {
     return false;
   }
   if (m_map.size() != x.m_map.size()) {
@@ -485,7 +485,7 @@ std::string Config::formatInterval(const Interval &x)
   if (x.first == 0.0f && x.second == 1.0f) {
     return "";
   }
-  return deskflow::string::sprintf("(%d,%d)", (int)(x.first * 100.0f + 0.5f), (int)(x.second * 100.0f + 0.5f));
+  return monosync::string::sprintf("(%d,%d)", (int)(x.first * 100.0f + 0.5f), (int)(x.second * 100.0f + 0.5f));
 }
 
 void Config::readSection(ConfigReadContext &s)
@@ -556,12 +556,12 @@ void Config::readSectionOptions(ConfigReadContext &s)
   addOption("", kOptionClipboardSharingSize, Settings::value(Settings::Server::ClipboardSize).toUInt() * 1024);
 
   if (const auto address = Settings::value(Settings::Core::Interface).toString(); !address.isEmpty()) {
-    m_deskflowAddress = NetworkAddress(address.toStdString(), Settings::value(Settings::Core::Port).toInt());
+    m_monosyncAddress = NetworkAddress(address.toStdString(), Settings::value(Settings::Core::Port).toInt());
   } else {
-    m_deskflowAddress = NetworkAddress(Settings::value(Settings::Core::Port).toInt());
+    m_monosyncAddress = NetworkAddress(Settings::value(Settings::Core::Port).toInt());
   }
   try {
-    m_deskflowAddress.resolve();
+    m_monosyncAddress.resolve();
   } catch (SocketAddressException &e) {
     throw ServerConfigReadException(s, std::string("invalid address argument ") + e.what());
   }
@@ -1271,8 +1271,8 @@ std::ostream &operator<<(std::ostream &s, const Config &config)
   // options section
   s << "section: options" << std::endl;
 
-  if (config.m_deskflowAddress.isValid()) {
-    s << "\taddress = " << config.m_deskflowAddress.getHostname().c_str() << std::endl;
+  if (config.m_monosyncAddress.isValid()) {
+    s << "\taddress = " << config.m_monosyncAddress.getHostname().c_str() << std::endl;
   }
   s << config.m_inputFilter.format("\t");
   s << "end" << std::endl;
@@ -1314,7 +1314,7 @@ bool ConfigReadContext::readLine(std::string &line)
       // make sure there are no invalid characters
       for (i = 0; i < line.length(); ++i) {
         if (!isgraph(line[i]) && line[i] != ' ' && line[i] != '\t') {
-          throw ServerConfigReadException(*this, "invalid character %{1}", deskflow::string::sprintf("%#2x", line[i]));
+          throw ServerConfigReadException(*this, "invalid character %{1}", monosync::string::sprintf("%#2x", line[i]));
         }
       }
 
@@ -1481,12 +1481,12 @@ ConfigReadContext::parseKeystroke(const std::string &keystroke, const std::set<s
   std::string s = keystroke;
 
   KeyModifierMask mask;
-  if (!deskflow::KeyMap::parseModifiers(s, mask)) {
+  if (!monosync::KeyMap::parseModifiers(s, mask)) {
     throw ServerConfigReadException(*this, "unable to parse key modifiers");
   }
 
   KeyID key;
-  if (!deskflow::KeyMap::parseKey(s, key)) {
+  if (!monosync::KeyMap::parseKey(s, key)) {
     throw ServerConfigReadException(*this, "unable to parse key");
   }
 
@@ -1502,7 +1502,7 @@ IPlatformComputer::ButtonInfo ConfigReadContext::parseMouse(const std::string &m
   std::string s = mouse;
 
   KeyModifierMask mask;
-  if (!deskflow::KeyMap::parseModifiers(s, mask)) {
+  if (!monosync::KeyMap::parseModifiers(s, mask)) {
     throw ServerConfigReadException(*this, "unable to parse button modifiers");
   }
 
@@ -1523,7 +1523,7 @@ KeyModifierMask ConfigReadContext::parseModifier(const std::string &modifiers) c
   std::string s = modifiers;
 
   KeyModifierMask mask;
-  if (!deskflow::KeyMap::parseModifiers(s, mask)) {
+  if (!monosync::KeyMap::parseModifiers(s, mask)) {
     throw ServerConfigReadException(*this, "unable to parse modifiers");
   }
 
@@ -1552,7 +1552,7 @@ std::string ConfigReadContext::concatArgs(const ArgList &args)
 //
 
 ServerConfigReadException::ServerConfigReadException(const ConfigReadContext &context, const std::string &error)
-    : m_error(deskflow::string::sprintf("line %d: %s", context.getLineNumber(), error.c_str()))
+    : m_error(monosync::string::sprintf("line %d: %s", context.getLineNumber(), error.c_str()))
 {
   // do nothing
 }
@@ -1561,8 +1561,8 @@ ServerConfigReadException::ServerConfigReadException(
     const ConfigReadContext &context, const char *errorFmt, const std::string &arg
 )
     : m_error(
-          deskflow::string::sprintf("line %d: ", context.getLineNumber()) +
-          deskflow::string::format(errorFmt, arg.c_str())
+          monosync::string::sprintf("line %d: ", context.getLineNumber()) +
+          monosync::string::format(errorFmt, arg.c_str())
       )
 {
   // do nothing
@@ -1573,4 +1573,4 @@ QString ServerConfigReadException::getWhat() const throw()
   return format("ServerConfigReadException", "read error: %{1}", m_error.c_str());
 }
 
-} // namespace deskflow::server
+} // namespace monosync::server

@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -8,8 +8,8 @@
 
 #pragma once
 
-#include "deskflow/Clipboard.h"
-#include "deskflow/ProtocolTypes.h"
+#include "monosync/Clipboard.h"
+#include "monosync/ProtocolTypes.h"
 #include "server/ClientProxy.h"
 
 class Event;
@@ -20,7 +20,7 @@ class IEventQueue;
 class ClientProxy1_0 : public ClientProxy
 {
 public:
-  ClientProxy1_0(const std::string &name, deskflow::IStream *adoptedStream, IEventQueue *events);
+  ClientProxy1_0(const std::string &name, monosync::IStream *adoptedStream, IEventQueue *events);
   ClientProxy1_0(ClientProxy1_0 const &) = delete;
   ClientProxy1_0(ClientProxy1_0 &&) = delete;
   ~ClientProxy1_0() override;

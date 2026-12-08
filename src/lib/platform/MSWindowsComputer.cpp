@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -17,11 +17,11 @@
 #include "client/Client.h"
 #include "common/Constants.h"
 #include "common/Settings.h"
-#include "deskflow/App.h"
-#include "deskflow/ClientApp.h"
-#include "deskflow/Clipboard.h"
-#include "deskflow/DisplayException.h"
-#include "deskflow/KeyMap.h"
+#include "monosync/App.h"
+#include "monosync/ClientApp.h"
+#include "monosync/Clipboard.h"
+#include "monosync/DisplayException.h"
+#include "monosync/KeyMap.h"
 #include "platform/MSWindowsClipboard.h"
 #include "platform/MSWindowsDesks.h"
 #include "platform/MSWindowsEventQueueBuffer.h"
@@ -348,7 +348,7 @@ void MSWindowsComputer::checkClipboards()
   // next reboot we do this double check.  clipboard ownership
   // won't be reflected on other computers until we leave but at
   // least the clipboard itself will work.
-  if (m_ownClipboard && !MSWindowsClipboard::isOwnedByDeskflow()) {
+  if (m_ownClipboard && !MSWindowsClipboard::isOwnedByMonoSync()) {
     LOG_DEBUG("clipboard changed: lost ownership and no notification received");
     m_ownClipboard = false;
     sendClipboardEvent(EventTypes::ClipboardGrabbed, kClipboardClipboard);
@@ -522,7 +522,7 @@ void MSWindowsComputer::warpCursor(int32_t x, int32_t y)
 
   // remove all input events before and including warp
   MSG msg;
-  while (PeekMessage(&msg, nullptr, DESKFLOW_MSG_INPUT_FIRST, DESKFLOW_MSG_INPUT_LAST, PM_REMOVE)) {
+  while (PeekMessage(&msg, nullptr, MONOSYNC_MSG_INPUT_FIRST, MONOSYNC_MSG_INPUT_LAST, PM_REMOVE)) {
     // do nothing
   }
 
@@ -603,14 +603,14 @@ uint32_t MSWindowsComputer::registerHotKey(KeyID key, KeyModifierMask mask)
     m_oldHotKeyIDs.push_back(id);
     m_hotKeys.erase(id);
     LOG_WARN(
-        "failed to register hotkey %s (id=%04x mask=%04x)", deskflow::KeyMap::formatKey(key, mask).c_str(), key, mask
+        "failed to register hotkey %s (id=%04x mask=%04x)", monosync::KeyMap::formatKey(key, mask).c_str(), key, mask
     );
 
     return 0;
   }
 
   LOG_DEBUG(
-      "registered hotkey %s (id=%04x mask=%04x) as id=%d", deskflow::KeyMap::formatKey(key, mask).c_str(), key, mask, id
+      "registered hotkey %s (id=%04x mask=%04x) as id=%d", monosync::KeyMap::formatKey(key, mask).c_str(), key, mask, id
   );
   return id;
 }
@@ -865,10 +865,10 @@ bool MSWindowsComputer::onPreDispatch(HWND hwnd, UINT message, WPARAM wParam, LP
 {
   // handle event
   switch (message) {
-  case DESKFLOW_MSG_SCREEN_SAVER:
+  case MONOSYNC_MSG_SCREEN_SAVER:
     return onScreensaver(wParam != 0);
 
-  case DESKFLOW_MSG_DEBUG:
+  case MONOSYNC_MSG_DEBUG:
     LOG_VERBOSE("hook: 0x%08x 0x%08x", wParam, lParam);
     return true;
   }
@@ -886,22 +886,22 @@ bool MSWindowsComputer::onPreDispatchPrimary(HWND, UINT message, WPARAM wParam, 
 
   // handle event
   switch (message) {
-  case DESKFLOW_MSG_MARK:
+  case MONOSYNC_MSG_MARK:
     return onMark(static_cast<uint32_t>(wParam));
 
-  case DESKFLOW_MSG_KEY:
+  case MONOSYNC_MSG_KEY:
     return onKey(wParam, lParam);
 
-  case DESKFLOW_MSG_MOUSE_BUTTON:
+  case MONOSYNC_MSG_MOUSE_BUTTON:
     return onMouseButton(wParam, lParam);
 
-  case DESKFLOW_MSG_MOUSE_MOVE:
+  case MONOSYNC_MSG_MOUSE_MOVE:
     return onMouseMove(static_cast<int32_t>(wParam), static_cast<int32_t>(lParam));
 
-  case DESKFLOW_MSG_MOUSE_WHEEL:
+  case MONOSYNC_MSG_MOUSE_WHEEL:
     return onMouseWheel(static_cast<int32_t>(lParam), static_cast<int32_t>(wParam));
 
-  case DESKFLOW_MSG_PRE_WARP: {
+  case MONOSYNC_MSG_PRE_WARP: {
     // save position to compute delta of next motion
     saveMousePosition(static_cast<int32_t>(wParam), static_cast<int32_t>(lParam));
 
@@ -912,12 +912,12 @@ bool MSWindowsComputer::onPreDispatchPrimary(HWND, UINT message, WPARAM wParam, 
     // event.
     MSG msg;
     do {
-      GetMessage(&msg, nullptr, DESKFLOW_MSG_MOUSE_MOVE, DESKFLOW_MSG_POST_WARP);
-    } while (msg.message != DESKFLOW_MSG_POST_WARP);
+      GetMessage(&msg, nullptr, MONOSYNC_MSG_MOUSE_MOVE, MONOSYNC_MSG_POST_WARP);
+    } while (msg.message != MONOSYNC_MSG_POST_WARP);
   }
     return true;
 
-  case DESKFLOW_MSG_POST_WARP:
+  case MONOSYNC_MSG_POST_WARP:
     LOG_WARN("unmatched post warp");
     return true;
 
@@ -1216,7 +1216,7 @@ bool MSWindowsComputer::onMouseButton(WPARAM wParam, LPARAM lParam)
 }
 
 // here's how mouse movements are sent across the network to a client:
-//   1. deskflow checks the mouse position on server computer
+//   1. monosync checks the mouse position on server computer
 //   2. records the delta (current x,y minus last x,y)
 //   3. records the current x,y as "last" (so we can calc delta next time)
 //   4. on the server, puts the cursor back to the center of the computer
@@ -1294,12 +1294,12 @@ bool MSWindowsComputer::onScreensaver(bool activated)
   // send SC_SCREENSAVE until the screen saver starts, even if
   // the screen saver is disabled!
   MSG msg;
-  if (PeekMessage(&msg, nullptr, DESKFLOW_MSG_SCREEN_SAVER, DESKFLOW_MSG_SCREEN_SAVER, PM_NOREMOVE)) {
+  if (PeekMessage(&msg, nullptr, MONOSYNC_MSG_SCREEN_SAVER, MONOSYNC_MSG_SCREEN_SAVER, PM_NOREMOVE)) {
     return true;
   }
 
   if (activated) {
-    if (!m_screensaverActive && m_screensaver->checkStarted(DESKFLOW_MSG_SCREEN_SAVER, FALSE, 0)) {
+    if (!m_screensaverActive && m_screensaver->checkStarted(MONOSYNC_MSG_SCREEN_SAVER, FALSE, 0)) {
       m_screensaverActive = true;
       sendEvent(EventTypes::PrimaryScreenSaverActivated);
     }
@@ -1348,7 +1348,7 @@ void MSWindowsComputer::onClipboardChange()
 {
   // now notify client that somebody changed the clipboard (unless
   // we're the owner).
-  if (!MSWindowsClipboard::isOwnedByDeskflow()) {
+  if (!MSWindowsClipboard::isOwnedByMonoSync()) {
     if (m_ownClipboard) {
       LOG_DEBUG("clipboard changed: lost ownership");
       m_ownClipboard = false;
@@ -1364,7 +1364,7 @@ void MSWindowsComputer::onClipboardChange()
 void MSWindowsComputer::warpCursorNoFlush(int32_t x, int32_t y)
 {
   // send an event that we can recognize before the mouse warp
-  PostThreadMessage(GetCurrentThreadId(), DESKFLOW_MSG_PRE_WARP, x, y);
+  PostThreadMessage(GetCurrentThreadId(), MONOSYNC_MSG_PRE_WARP, x, y);
 
   // warp mouse.  hopefully this inserts a mouse motion event
   // between the previous message and the following message.
@@ -1411,7 +1411,7 @@ void MSWindowsComputer::warpCursorNoFlush(int32_t x, int32_t y)
   Arch::sleep(0.0);
 
   // send an event that we can recognize after the mouse warp
-  PostThreadMessage(GetCurrentThreadId(), DESKFLOW_MSG_POST_WARP, 0, 0);
+  PostThreadMessage(GetCurrentThreadId(), MONOSYNC_MSG_POST_WARP, 0, 0);
 }
 
 void MSWindowsComputer::nextMark()
@@ -1420,7 +1420,7 @@ void MSWindowsComputer::nextMark()
   ++m_mark;
 
   // mark point in message queue where the mark was changed
-  PostThreadMessage(GetCurrentThreadId(), DESKFLOW_MSG_MARK, m_mark, 0);
+  PostThreadMessage(GetCurrentThreadId(), MONOSYNC_MSG_MARK, m_mark, 0);
 }
 
 bool MSWindowsComputer::ignore() const

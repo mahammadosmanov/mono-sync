@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -14,7 +14,7 @@
 #include <cctype>    // std::isalnum
 #include <cstdio>    // snprintf
 
-namespace deskflow {
+namespace monosync {
 
 PortalGlobalShortcuts::PortalGlobalShortcuts(EiComputer *computer, IEventQueue *events)
     : m_computer{computer},
@@ -114,7 +114,7 @@ PortalGlobalShortcuts::Binding PortalGlobalShortcuts::makeBinding(const HotKey &
   const std::string trigger = makePreferredTrigger(hotkey.key, hotkey.mask);
   // This is not the prettiest way, but we currently have no direct access to the Hotkey object
   // of lib/gui/Hotkey.cpp, so we cannot use Hotkey::text()
-  binding.description = trigger.empty() ? "Deskflow hotkey #" + std::to_string(hotkey.id) : "Hotkey " + trigger;
+  binding.description = trigger.empty() ? "Mono Sync hotkey #" + std::to_string(hotkey.id) : "Hotkey " + trigger;
   binding.preferredTrigger = trigger;
 
   return binding;
@@ -400,7 +400,7 @@ bool PortalGlobalShortcuts::isValidPreferredTriggerIdentifier(const std::string 
   return std::ranges::all_of(name, [](unsigned char c) { return std::isalnum(c) || c == '_'; });
 }
 
-std::optional<xkb_keysym_t> PortalGlobalShortcuts::deskflowKeyToXkbKeysym(KeyID key)
+std::optional<xkb_keysym_t> PortalGlobalShortcuts::monosyncKeyToXkbKeysym(KeyID key)
 {
   if (key == kKeyNone) {
     return std::nullopt;
@@ -412,7 +412,7 @@ std::optional<xkb_keysym_t> PortalGlobalShortcuts::deskflowKeyToXkbKeysym(KeyID 
     return std::nullopt;
   }
 
-  // Deskflow control/function keys. KeyTypes.h says these
+  // Mono Sync control/function keys. KeyTypes.h says these
   // are equal to the corresponding X11 keysym - 0x1000.
   if (key >= 0xE100 && key <= 0xEFFF) {
     return static_cast<xkb_keysym_t>(key + 0x1000);
@@ -433,7 +433,7 @@ std::optional<xkb_keysym_t> PortalGlobalShortcuts::deskflowKeyToXkbKeysym(KeyID 
 
 std::string PortalGlobalShortcuts::keyNameForPreferredTrigger(KeyID key)
 {
-  const auto keysym = deskflowKeyToXkbKeysym(key);
+  const auto keysym = monosyncKeyToXkbKeysym(key);
   if (!keysym) {
     return {};
   }
@@ -513,8 +513,8 @@ std::string PortalGlobalShortcuts::makePreferredTrigger(KeyID key, KeyModifierMa
 std::string PortalGlobalShortcuts::makeShortcutId(KeyID key, KeyModifierMask mask)
 {
   char buffer[64];
-  snprintf(buffer, sizeof(buffer), "deskflow-hotkey-%08x-%08x", mask, key);
+  snprintf(buffer, sizeof(buffer), "monosync-hotkey-%08x-%08x", mask, key);
   return buffer;
 }
 
-} // namespace deskflow
+} // namespace monosync

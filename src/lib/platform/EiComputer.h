@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2024, 2026 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2022, 2026 Red Hat, Inc.
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -7,8 +7,8 @@
 
 #pragma once
 
-#include "deskflow/IComputer.h"
-#include "deskflow/PlatformComputer.h"
+#include "monosync/IComputer.h"
+#include "monosync/PlatformComputer.h"
 #ifdef HAVE_LIBPORTAL_SHORTCUTS
 #include "platform/PortalGlobalShortcuts.h"
 #endif
@@ -28,7 +28,7 @@ struct ei_device;
 
 class EventQueueTimer;
 
-namespace deskflow {
+namespace monosync {
 
 class EiKeyState;
 class PortalRemoteDesktop;
@@ -169,7 +169,7 @@ private:
 
   // Lazily-started EIS emulation: only grab while relayed input is actually
   // flowing, and release after a short idle so the compositor can DPMS-sleep
-  // this computer even while the deskflow cursor logically sits on it.
+  // this computer even while the monosync cursor logically sits on it.
   mutable bool m_isEmulating = false;
   mutable EventQueueTimer *m_idleEmulationTimer = nullptr;
   // Chosen empirically on one machine in 2026-06; not derived from any protocol constant.
@@ -245,4 +245,4 @@ private:
   [[no_unique_address]] XDGPowerManager m_powerManager;
 };
 
-} // namespace deskflow
+} // namespace monosync

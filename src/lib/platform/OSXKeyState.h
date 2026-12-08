@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -8,7 +8,7 @@
 #pragma once
 
 #include "OSXAutoTypes.h"
-#include "deskflow/KeyState.h"
+#include "monosync/KeyState.h"
 
 #include <Carbon/Carbon.h>
 
@@ -27,7 +27,7 @@ public:
   using KeyIDs = std::vector<KeyID>;
 
   OSXKeyState(IEventQueue *events, std::vector<std::string> layouts, bool isLangSyncEnabled);
-  OSXKeyState(IEventQueue *events, deskflow::KeyMap &keyMap, std::vector<std::string> layouts, bool isLangSyncEnabled);
+  OSXKeyState(IEventQueue *events, monosync::KeyMap &keyMap, std::vector<std::string> layouts, bool isLangSyncEnabled);
   ~OSXKeyState() override = default;
 
   //! @name modifiers
@@ -44,9 +44,9 @@ public:
   //! @name accessors
   //@{
 
-  //! Convert OS X modifier mask to deskflow mask
+  //! Convert OS X modifier mask to monosync mask
   /*!
-  Returns the deskflow modifier mask corresponding to the OS X modifier
+  Returns the monosync modifier mask corresponding to the OS X modifier
   mask in \p mask.
   */
   KeyModifierMask mapModifiersFromOSX(uint32_t mask) const;
@@ -73,7 +73,7 @@ public:
   \p mask.  Returns \c true if the key can be mapped, \c false otherwise.
   */
   bool
-  mapDeskflowHotKeyToMac(KeyID key, KeyModifierMask mask, uint32_t &macVirtualKey, uint32_t &macModifierMask) const;
+  mapMonoSyncHotKeyToMac(KeyID key, KeyModifierMask mask, uint32_t &macVirtualKey, uint32_t &macModifierMask) const;
 
   //@}
 
@@ -88,17 +88,17 @@ public:
 
 protected:
   // KeyState overrides
-  void getKeyMap(deskflow::KeyMap &keyMap) override;
+  void getKeyMap(monosync::KeyMap &keyMap) override;
   void fakeKey(const Keystroke &keystroke) override;
 
 private:
   class KeyResource;
 
-  // Add hard coded special keys to a deskflow::KeyMap.
-  void getKeyMapForSpecialKeys(deskflow::KeyMap &keyMap, int32_t group) const;
+  // Add hard coded special keys to a monosync::KeyMap.
+  void getKeyMapForSpecialKeys(monosync::KeyMap &keyMap, int32_t group) const;
 
   // Convert keyboard resource to a key map
-  bool getKeyMap(deskflow::KeyMap &keyMap, int32_t group, const IOSXKeyResource &r) const;
+  bool getKeyMap(monosync::KeyMap &keyMap, int32_t group, const IOSXKeyResource &r) const;
 
   // Get the available keyboard groups
   bool getGroups(AutoCFArray &) const;
@@ -141,7 +141,7 @@ private:
   void postKeyboardKey(CGKeyCode virtualKey, bool keyDown);
 
 private:
-  // OS X uses a physical key if 0 for the 'A' key.  deskflow reserves
+  // OS X uses a physical key if 0 for the 'A' key.  monosync reserves
   // KeyButton 0 so we offset all OS X physical key ids by this much
   // when used as a KeyButton and by minus this much to map a KeyButton
   // to a physical button.

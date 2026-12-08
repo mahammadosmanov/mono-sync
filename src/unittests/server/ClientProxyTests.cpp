@@ -1,16 +1,16 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
 
 #include "ClientProxyTests.h"
 
-#include "../deskflow/MockEventQueue.h"
+#include "../monosync/MockEventQueue.h"
 #include "base/Event.h"
-#include "deskflow/FileTransferProtocol.h"
-#include "deskflow/AppUtil.h"
-#include "deskflow/ipc/CoreIpcServer.h"
+#include "monosync/FileTransferProtocol.h"
+#include "monosync/AppUtil.h"
+#include "monosync/ipc/CoreIpcServer.h"
 #include "io/IStream.h"
 #include "server/ClientProxy1_0.h"
 #include "server/ClientProxy1_1.h"
@@ -50,7 +50,7 @@ public:
   }
 };
 
-class CapturingStream : public deskflow::IStream
+class CapturingStream : public monosync::IStream
 {
 public:
   explicit CapturingStream(bool peerAuthenticated = false) : m_peerAuthenticated(peerAuthenticated) {}
@@ -138,7 +138,7 @@ private:
   std::map<std::pair<EventTypes, void *>, EventHandler> m_handlers;
 };
 
-std::unique_ptr<ClientProxy> makeProxy(int minor, deskflow::IStream *stream, IEventQueue *events)
+std::unique_ptr<ClientProxy> makeProxy(int minor, monosync::IStream *stream, IEventQueue *events)
 {
   // the 1.4 and later constructors assert the server pointer is non-null but only store it
   auto *server = reinterpret_cast<Server *>(0x1);
@@ -197,7 +197,7 @@ void ClientProxyTests::protocol1_9FileTransferActivationDoesNotReplaceHandshakeH
 {
   TrackingEventQueue events;
   const auto ipcName = QStringLiteral("MonoSyncProxyTest-%1").arg(QUuid::createUuid().toString(QUuid::Id128));
-  deskflow::core::ipc::CoreIpcServer ipcServer(nullptr, &events, ipcName);
+  monosync::core::ipc::CoreIpcServer ipcServer(nullptr, &events, ipcName);
   auto *stream = new CapturingStream(true);
   auto *server = reinterpret_cast<Server *>(0x1);
   ClientProxy1_9 proxy("client", stream, server, &events);
@@ -229,7 +229,7 @@ void ClientProxyTests::protocol1_9FileTransferActivationDoesNotReplaceHandshakeH
 
 // These formats are frozen because shipped third-party clients parse them byte
 // for byte: Synergy 1.4 through 1.14.1 negotiate 1.4 through 1.7, Barrier and
-// Input Leap negotiate 1.6, and Synergy 1.14.2 onwards and Deskflow negotiate 1.8.
+// Input Leap negotiate 1.6, and Synergy 1.14.2 onwards and Mono Sync negotiate 1.8.
 void ClientProxyTests::keyDown_data()
 {
   QTest::addColumn<int>("minor");

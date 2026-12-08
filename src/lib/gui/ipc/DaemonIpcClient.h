@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025-2026 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -10,7 +10,7 @@
 
 #include <QObject>
 
-namespace deskflow::gui::ipc {
+namespace monosync::gui::ipc {
 
 class DaemonIpcClient : public IpcClient
 {
@@ -32,4 +32,4 @@ protected:
   void processCommand(const QString &command, const QStringList &parts) override;
 };
 
-} // namespace deskflow::gui::ipc
+} // namespace monosync::gui::ipc

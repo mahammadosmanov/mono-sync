@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -21,7 +21,7 @@ MSWindowsEventQueueBuffer::MSWindowsEventQueueBuffer(IEventQueue *events) : m_ev
   m_thread = GetCurrentThreadId();
 
   // create a message type for custom events
-  m_userEvent = RegisterWindowMessage(L"DESKFLOW_USER_EVENT");
+  m_userEvent = RegisterWindowMessage(L"MONOSYNC_USER_EVENT");
 
   // get message type for daemon quit
   m_daemonQuit = ArchDaemonWindows::getDaemonQuitMessage();

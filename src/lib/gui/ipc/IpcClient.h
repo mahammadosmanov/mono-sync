@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025-2026 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -10,7 +10,7 @@
 
 class QLocalSocket;
 
-namespace deskflow::gui::ipc {
+namespace monosync::gui::ipc {
 
 class IpcClient : public QObject
 {
@@ -71,4 +71,4 @@ private:
   QString m_typeName;
 };
 
-} // namespace deskflow::gui::ipc
+} // namespace monosync::gui::ipc

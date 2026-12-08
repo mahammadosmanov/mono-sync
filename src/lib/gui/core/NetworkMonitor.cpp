@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 - 2026 Deskflow Developers
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -15,7 +15,7 @@
 
 #include <algorithm>
 
-namespace deskflow::gui {
+namespace monosync::gui {
 
 bool NetworkMonitor::isVirtualInterface(const QString &interfaceName)
 {
@@ -138,4 +138,4 @@ void NetworkMonitor::updateNetworkState()
   setIpAddresses(validAddresses());
 }
 
-} // namespace deskflow::gui
+} // namespace monosync::gui

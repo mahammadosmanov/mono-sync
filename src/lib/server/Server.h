@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -11,10 +11,10 @@
 #include "base/Event.h"
 #include "base/Stopwatch.h"
 #include "common/NetworkProtocol.h"
-#include "deskflow/Clipboard.h"
-#include "deskflow/ClipboardTypes.h"
-#include "deskflow/KeyTypes.h"
-#include "deskflow/MouseTypes.h"
+#include "monosync/Clipboard.h"
+#include "monosync/ClipboardTypes.h"
+#include "monosync/KeyTypes.h"
+#include "monosync/MouseTypes.h"
 #include "server/Config.h"
 
 #include <climits>
@@ -26,20 +26,20 @@ class BaseClientProxy;
 class EventQueueTimer;
 class PrimaryClient;
 class InputFilter;
-namespace deskflow {
+namespace monosync {
 class Computer;
 }
 class IEventQueue;
 class Thread;
 class ClientListener;
 
-//! Deskflow server
+//! Mono Sync server
 /*!
-This class implements the top-level server algorithms for deskflow.
+This class implements the top-level server algorithms for monosync.
 */
 class Server
 {
-  using ServerConfig = deskflow::server::Config;
+  using ServerConfig = monosync::server::Config;
 
 public:
   //! Lock cursor to computer data
@@ -135,7 +135,7 @@ public:
   client (local computer) \p primaryClient.  The client retains
   ownership of \p primaryClient.
   */
-  Server(ServerConfig &config, PrimaryClient *primaryClient, deskflow::Computer *computer, IEventQueue *events);
+  Server(ServerConfig &config, PrimaryClient *primaryClient, monosync::Computer *computer, IEventQueue *events);
   Server(Server const &) = delete;
   Server(Server &&) = delete;
   ~Server();
@@ -398,7 +398,7 @@ private:
   double m_switchTwoTapDelay = 0.0;
 
   // server computer
-  deskflow::Computer *m_computer;
+  monosync::Computer *m_computer;
 
   IEventQueue *m_events = nullptr;
   size_t m_maximumClipboardSize = INT_MAX;

@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2021 Barrier Contributors
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -9,7 +9,7 @@
 
 #include <utility>
 
-namespace deskflow {
+namespace monosync {
 
 /**
  * @brief The `FinalAction` class implements a common pattern for calling an action at the end of a function.
@@ -49,4 +49,4 @@ template <class Callable> inline FinalAction<Callable> finally(Callable &&callab
   return FinalAction<Callable>(std::forward<Callable>(callable));
 }
 
-} // namespace deskflow
+} // namespace monosync

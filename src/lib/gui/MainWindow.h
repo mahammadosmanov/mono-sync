@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2024 - 2026 Chris Rizzitello <sithord48@gmail.com>
  * SPDX-FileCopyrightText: (C) 2012 - 2024 Synergy App Ltd
@@ -43,7 +43,7 @@ class QTimer;
 class QThread;
 class OutgoingFileWorker;
 
-class DeskflowApplication;
+class MonoSyncApplication;
 class LogDock;
 class StatusBar;
 class StatusHeader;
@@ -53,17 +53,17 @@ namespace Ui {
 class MainWindow;
 }
 
-namespace deskflow::gui::ipc {
+namespace monosync::gui::ipc {
 class DaemonIpcClient;
 }
 
 class MainWindow : public QMainWindow
 {
-  using ConnectionState = deskflow::core::ConnectionState;
+  using ConnectionState = monosync::core::ConnectionState;
   using CoreMode = Settings::CoreMode;
-  using CoreProcess = deskflow::gui::CoreProcess;
-  using NetworkMonitor = deskflow::gui::NetworkMonitor;
-  using ProcessState = deskflow::core::ProcessState;
+  using CoreProcess = monosync::gui::CoreProcess;
+  using NetworkMonitor = monosync::gui::NetworkMonitor;
+  using ProcessState = monosync::core::ProcessState;
 
   Q_OBJECT
 
@@ -145,7 +145,7 @@ private:
   void applyConfig();
   void setTrayIcon();
   void handleUnrecognisedClient(const QString &clientName);
-  void handleConnectionRefused(deskflow::core::ConnectionRefusal reason);
+  void handleConnectionRefused(monosync::core::ConnectionRefusal reason);
   void handlePeerFingerprint(const QString &fingerprint);
   void handleMissingKeyboardLayouts(const QString &layouts);
   void closeEvent(QCloseEvent *event) override;
@@ -243,7 +243,7 @@ private:
   bool m_saveOnExit = true;
   bool m_clientErrorVisible = false;
   ServerConfig m_serverConfig;
-  deskflow::gui::CoreProcess m_coreProcess;
+  monosync::gui::CoreProcess m_coreProcess;
   QSet<QString> m_ignoredClients;
   bool m_newClientPromptShowing = false;
   bool m_serverConfigDialogVisible = false;
@@ -252,7 +252,7 @@ private:
   QStringList m_checkedServers;
   QSystemTrayIcon *m_trayIcon = nullptr;
   QLocalServer *m_guiDupeChecker = nullptr;
-  deskflow::gui::ipc::DaemonIpcClient *m_daemonIpcClient = nullptr;
+  monosync::gui::ipc::DaemonIpcClient *m_daemonIpcClient = nullptr;
 
   LogDock *m_logDock;
   StatusBar *m_statusBar = nullptr;

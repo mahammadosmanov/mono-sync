@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2026 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2025 Synergy App Ltd
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -13,7 +13,7 @@
 #include <QObject>
 #include <QTextStream>
 
-namespace deskflow::gui {
+namespace monosync::gui {
 
 FileTail::FileTail(const QString &filePath, QObject *parent) : QObject(parent), m_watcher(new QFileSystemWatcher(this))
 {
@@ -57,4 +57,4 @@ void FileTail::handleFileChanged(const QString &)
   m_lastPos = m_file.pos();
 }
 
-} // namespace deskflow::gui
+} // namespace monosync::gui

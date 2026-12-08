@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2011 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -15,7 +15,7 @@ class Server;
 class ClientProxy1_4 : public ClientProxy1_3
 {
 public:
-  ClientProxy1_4(const std::string &name, deskflow::IStream *adoptedStream, Server *server, IEventQueue *events);
+  ClientProxy1_4(const std::string &name, monosync::IStream *adoptedStream, Server *server, IEventQueue *events);
   ~ClientProxy1_4() override = default;
 
   //! @name accessors

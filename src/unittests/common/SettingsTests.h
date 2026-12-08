@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Chris Rizzitello <sithlord48@gmail.com>
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
  */
@@ -16,8 +16,6 @@ private Q_SLOTS:
   // Test are run in order top to bottom
   void setSettingsFile();
   void setStateFile();
-  void migrateLegacyProfilePreservesSettingsAndTls();
-  void migrateLegacyProfileResolvesDefaultCertificatePath();
   void settingsFile();
   void settingsPath();
   void tlsDir();
@@ -32,8 +30,8 @@ private Q_SLOTS:
 
 private:
   inline static const QString m_settingsPathTemp = QStringLiteral("tmp/test");
-  inline static const QString m_settingsFile = QStringLiteral("%1/Deskflow.conf").arg(m_settingsPathTemp);
-  inline static const QString m_stateFile = QStringLiteral("%1/Deskflow.state").arg(m_settingsPathTemp);
+  inline static const QString m_settingsFile = QStringLiteral("%1/Mono Sync.conf").arg(m_settingsPathTemp);
+  inline static const QString m_stateFile = QStringLiteral("%1/Mono Sync.state").arg(m_settingsPathTemp);
 
   inline static const QString m_settingsPath = m_settingsPathTemp;
 

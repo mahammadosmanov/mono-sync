@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2003 Chris Schoeneman
  * SPDX-License-Identifier: GPL-2.0-only WITH LicenseRef-OpenSSL-Exception
@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "deskflow/KeyState.h"
+#include "monosync/KeyState.h"
 #include "platform/XWindowsConfig.h"
 
 #include <map>
@@ -17,7 +17,7 @@
 #if HAVE_X11_EXTENSIONS_XTEST_H
 #include <X11/extensions/XTest.h>
 #else
-#error The XTest extension is required to build deskflow
+#error The XTest extension is required to build monosync
 #endif
 #if HAVE_XKB_EXTENSION
 #include <X11/extensions/XKBstr.h>
@@ -37,7 +37,7 @@ public:
   inline static const auto s_groupPollAndSet = -2;
 
   XWindowsKeyState(Display *, bool useXKB, IEventQueue *events);
-  XWindowsKeyState(Display *, bool useXKB, IEventQueue *events, deskflow::KeyMap &keyMap);
+  XWindowsKeyState(Display *, bool useXKB, IEventQueue *events, monosync::KeyMap &keyMap);
   ~XWindowsKeyState() override;
 
   //! @name modifiers
@@ -63,24 +63,24 @@ public:
   //! @name accessors
   //@{
 
-  //! Convert X modifier mask to deskflow mask
+  //! Convert X modifier mask to monosync mask
   /*!
-  Returns the deskflow modifier mask corresponding to the X modifier
+  Returns the monosync modifier mask corresponding to the X modifier
   mask in \p state.
   */
   KeyModifierMask mapModifiersFromX(unsigned int state) const;
 
-  //! Convert deskflow modifier mask to X mask
+  //! Convert monosync modifier mask to X mask
   /*!
-  Converts the deskflow modifier mask to the corresponding X modifier
+  Converts the monosync modifier mask to the corresponding X modifier
   mask.  Returns \c true if successful and \c false if any modifier
   could not be converted.
   */
   bool mapModifiersToX(KeyModifierMask, unsigned int &) const;
 
-  //! Convert deskflow key to all corresponding X keycodes
+  //! Convert monosync key to all corresponding X keycodes
   /*!
-  Converts the deskflow key \p key to all of the keycodes that map to
+  Converts the monosync key \p key to all of the keycodes that map to
   that key.
   */
   void mapKeyToKeycodes(KeyID key, KeycodeList &keycodes) const;
@@ -95,13 +95,13 @@ public:
 
 protected:
   // KeyState overrides
-  void getKeyMap(deskflow::KeyMap &keyMap) override;
+  void getKeyMap(monosync::KeyMap &keyMap) override;
   void fakeKey(const Keystroke &keystroke) override;
 
 private:
   void init(bool useXKB);
-  void updateKeysymMap(deskflow::KeyMap &);
-  void updateKeysymMapXKB(deskflow::KeyMap &);
+  void updateKeysymMap(monosync::KeyMap &);
+  void updateKeysymMapXKB(monosync::KeyMap &);
   bool hasModifiersXKB() const;
   int getEffectiveGroup(KeyCode, int group) const;
   uint32_t getGroupFromState(unsigned int state) const;
@@ -112,7 +112,7 @@ private:
   */
   bool setCurrentLanguageWithDBus(int32_t group) const;
 
-  static void remapKeyModifiers(KeyID, int32_t, deskflow::KeyMap::KeyItem &, void *);
+  static void remapKeyModifiers(KeyID, int32_t, monosync::KeyMap::KeyItem &, void *);
 
 private:
   struct XKBModifierInfo
@@ -139,10 +139,10 @@ private:
   XKBModifierMap m_lastGoodXKBModifiers;
   NonXKBModifierMap m_lastGoodNonXKBModifiers;
 
-  // X modifier (bit number) to deskflow modifier (mask) mapping
+  // X modifier (bit number) to monosync modifier (mask) mapping
   KeyModifierMaskList m_modifierFromX = {};
 
-  // deskflow modifier (mask) to X modifier (mask)
+  // monosync modifier (mask) to X modifier (mask)
   KeyModifierToXMask m_modifierToX;
 
   // map KeyID to all keycodes that can synthesize that KeyID

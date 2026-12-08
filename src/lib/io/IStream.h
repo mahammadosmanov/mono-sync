@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers
  * SPDX-FileCopyrightText: (C) 2012 - 2016 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2004 Chris Schoeneman
@@ -12,7 +12,7 @@
 
 class IEventQueue;
 
-namespace deskflow {
+namespace monosync {
 
 //! Bidirectional stream interface
 /*!
@@ -112,4 +112,4 @@ public:
   //@}
 };
 
-} // namespace deskflow
+} // namespace monosync

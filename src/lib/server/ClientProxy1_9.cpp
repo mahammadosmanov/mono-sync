@@ -7,14 +7,14 @@
 #include "server/ClientProxy1_9.h"
 
 #include "base/IEventQueue.h"
-#include "deskflow/ProtocolTypes.h"
-#include "deskflow/ipc/CoreIpc.h"
+#include "monosync/ProtocolTypes.h"
+#include "monosync/ipc/CoreIpc.h"
 #include "io/IStream.h"
 
 #include <cstring>
 
 ClientProxy1_9::ClientProxy1_9(
-    const std::string &name, deskflow::IStream *stream, Server *server, IEventQueue *events, bool fastFileTransfer
+    const std::string &name, monosync::IStream *stream, Server *server, IEventQueue *events, bool fastFileTransfer
 )
     : ClientProxy1_8(name, stream, server, events),
       m_fileTransfer(

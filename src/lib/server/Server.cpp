@@ -1,5 +1,5 @@
 /*
- * Deskflow -- mouse and keyboard sharing utility
+ * Mono Sync -- mouse and keyboard sharing utility
  * SPDX-FileCopyrightText: (C) 2025 Deskflow Developers.
  * SPDX-FileCopyrightText: (C) 2012 Synergy App Ltd
  * SPDX-FileCopyrightText: (C) 2002 Chris Schoeneman
@@ -10,15 +10,15 @@
 
 #include "base/IEventQueue.h"
 #include "base/Log.h"
-#include "deskflow/AppUtil.h"
-#include "deskflow/Computer.h"
-#include "deskflow/DeskflowException.h"
-#include "deskflow/IPlatformComputer.h"
-#include "deskflow/OptionTypes.h"
-#include "deskflow/PacketStreamFilter.h"
-#include "deskflow/ProtocolTypes.h"
-#include "deskflow/StreamChunker.h"
-#include "deskflow/ipc/CoreIpc.h"
+#include "monosync/AppUtil.h"
+#include "monosync/Computer.h"
+#include "monosync/MonoSyncException.h"
+#include "monosync/IPlatformComputer.h"
+#include "monosync/OptionTypes.h"
+#include "monosync/PacketStreamFilter.h"
+#include "monosync/ProtocolTypes.h"
+#include "monosync/StreamChunker.h"
+#include "monosync/ipc/CoreIpc.h"
 #include "net/TCPSocket.h"
 #include "server/ClientListener.h"
 #include "server/ClientProxy.h"
@@ -35,13 +35,13 @@
 #include <cstring>
 #include <ctime>
 
-using namespace deskflow::server;
+using namespace monosync::server;
 
 //
 // Server
 //
 
-Server::Server(ServerConfig &config, PrimaryClient *primaryClient, deskflow::Computer *computer, IEventQueue *events)
+Server::Server(ServerConfig &config, PrimaryClient *primaryClient, monosync::Computer *computer, IEventQueue *events)
     : m_primaryClient(primaryClient),
       m_active(primaryClient),
       m_config(&config),
@@ -271,7 +271,7 @@ void Server::adoptClient(BaseClientProxy *client)
     fileTransferClient->setFileTransferConnected(true);
   }
   LOG_DEBUG("client \"%s\" has connected", getName(client).c_str());
-  ipcSendConnectionState(deskflow::core::ConnectionState::Connected);
+  ipcSendConnectionState(monosync::core::ConnectionState::Connected);
   sendConnectedClientsIpc();
 
   // send configuration options to client
@@ -1323,7 +1323,7 @@ void Server::handleClientDisconnected(BaseClientProxy *client)
   removeOldClient(client);
 
   // m_clients always contains the primary (server) computer, so 1 means no remote clients.
-  using enum deskflow::core::ConnectionState;
+  using enum monosync::core::ConnectionState;
   ipcSendConnectionState(m_clients.size() <= 1 ? Listening : Connected);
   sendConnectedClientsIpc();
 
@@ -1739,7 +1739,7 @@ void Server::onMouseMoveSecondary(int32_t dx, int32_t dy)
   LOG_VERBOSE("mouse move on secondary: %+d,%+d", dx, dy);
 
   // TODO: move this to client side and use a qt setting or cli arg instead of env var.
-  const static auto adjustEnv = "DESKFLOW_MOUSE_ADJUSTMENT";
+  const static auto adjustEnv = "MONOSYNC_MOUSE_ADJUSTMENT";
   if (const char *envVal = std::getenv(adjustEnv); envVal) {
     try {
       double multiplier = std::stod(envVal);

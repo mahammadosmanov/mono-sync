@@ -38,33 +38,33 @@
     <Binary Id="CustomDLL" SourceFile="@CMAKE_CURRENT_BINARY_DIR@/wix-custom.dll" />
 
     <!--
-      Close any running Deskflow processes before file replacement so the
+      Close any running Mono Sync processes before file replacement so the
       installer does not have to schedule files for replace-on-reboot.
-      Legacy names (deskflow-server.exe, deskflow-client.exe) are still
+      Legacy names (monosync-server.exe, monosync-client.exe) are still
       listed so upgrades from pre-1.24 installs (separate server/client
       binaries) also complete without prompting for a reboot.
     -->
     <util:CloseApplication
-      Id="CloseDeskflowGui"
+      Id="CloseMonoSyncGui"
       Target="monosync.exe"
       CloseMessage="yes"
       RebootPrompt="no"
       TerminateProcess="10" />
     <util:CloseApplication
-      Id="CloseDeskflowCore"
+      Id="CloseMonoSyncCore"
       Target="mono-sync-core.exe"
       CloseMessage="yes"
       RebootPrompt="no"
       TerminateProcess="10" />
     <util:CloseApplication
-      Id="CloseDeskflowServer"
-      Target="deskflow-server.exe"
+      Id="CloseMonoSyncServer"
+      Target="monosync-server.exe"
       CloseMessage="yes"
       RebootPrompt="no"
       TerminateProcess="10" />
     <util:CloseApplication
-      Id="CloseDeskflowClient"
-      Target="deskflow-client.exe"
+      Id="CloseMonoSyncClient"
+      Target="monosync-client.exe"
       CloseMessage="yes"
       RebootPrompt="no"
       TerminateProcess="10" />
@@ -73,7 +73,7 @@
        <Publish Dialog="ExitDialog"
            Control="Finish"
            Event="DoAction"
-           Value="RunDeskflow"
+           Value="RunMonoSync"
            Condition= "WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed" />
        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
        <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Run Mono Sync when finished" />
@@ -89,7 +89,7 @@
       Error="Microsoft Visual C++ Redistributable v@REQUIRED_MSVC_RUNTIME_MAJOR@.@REQUIRED_MSVC_RUNTIME_MINOR@ or later is required. Please download and install the latest version and then restart the installation. See our documentation for instructions." />
 
     <CustomAction
-      Id="RunDeskflow"
+      Id="RunMonoSync"
       ExeCommand="[INSTALL_ROOT]monosync.exe"
       Directory="INSTALL_ROOT"
       Execute="immediate"
