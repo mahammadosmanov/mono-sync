@@ -35,7 +35,7 @@
 #include "gui/ipc/DaemonIpcClient.h"
 #include "gui/widgets/LogDock.h"
 #include "net/FingerprintDatabase.h"
-#include "widgets/HeroBanner.h"
+#include "widgets/StatusHeader.h"
 #include "widgets/StatusBar.h"
 #include "widgets/TransferPanel.h"
 
@@ -205,8 +205,8 @@ MainWindow::MainWindow()
   setAcceptDrops(true);
 
   m_guide = deskflow::gui::theme::polishMainWindow(this);
-  m_heroBanner = new HeroBanner(this);
-  static_cast<QBoxLayout *>(ui->topLevelWidget->layout())->insertWidget(0, m_heroBanner);
+  m_statusHeader = new StatusHeader(this);
+  static_cast<QBoxLayout *>(ui->topLevelWidget->layout())->insertWidget(0, m_statusHeader);
 
   m_transferPanel = new TransferPanel(this);
   ui->topLevelWidget->layout()->addWidget(m_transferPanel);
@@ -1399,7 +1399,7 @@ void MainWindow::coreProcessStateChanged(ProcessState state)
 void MainWindow::coreConnectionStateChanged(ConnectionState state)
 {
   qDebug() << "core connection state changed:" << static_cast<int>(state);
-  m_heroBanner->setState(state);
+  m_statusHeader->setState(state);
   updateGuide();
 
   if (state == ConnectionState::Connected && m_coreProcess.mode() == CoreMode::Client) {

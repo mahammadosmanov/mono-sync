@@ -119,8 +119,8 @@ add_library(${target} STATIC
   widgets/RemoveComputerWidget.h
   widgets/SearchWidget.h
   widgets/SearchWidget.cpp
-  widgets/HeroBanner.cpp
-  widgets/HeroBanner.h
+  widgets/StatusHeader.cpp
+  widgets/StatusHeader.h
   widgets/StatusBar.cpp
   widgets/StatusBar.h
   widgets/TransferPanel.cpp

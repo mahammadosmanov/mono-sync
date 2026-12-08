@@ -46,7 +46,7 @@ class OutgoingFileWorker;
 class DeskflowApplication;
 class LogDock;
 class StatusBar;
-class HeroBanner;
+class StatusHeader;
 class TransferPanel;
 
 namespace Ui {
@@ -293,7 +293,7 @@ private:
   QHash<QString, bool> m_fileTransferFastPeers;
   QThread *m_fileWorkerThread = nullptr;
   OutgoingFileWorker *m_fileWorker = nullptr;
-  HeroBanner *m_heroBanner = nullptr;
+  StatusHeader *m_statusHeader = nullptr;
   QLabel *m_guide = nullptr;
   TransferPanel *m_transferPanel = nullptr;
   QLabel *m_dropOverlay = nullptr;
