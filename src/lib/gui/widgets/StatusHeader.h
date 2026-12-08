@@ -7,30 +7,24 @@
 
 #include "common/Enums.h"
 
-#include <QElapsedTimer>
-#include <QTimer>
 #include <QWidget>
 
 /**
- * @brief Painted header: brand mark, two screens and a cursor that travels between them.
- * The animation shows the connection state and only runs while the widget is visible.
+ * @brief Calm status header: two computer symbols joined by a line, a state title, and one detail line.
+ * It has no animation. Colours come from the application palette.
  */
-class HeroBanner : public QWidget
+class StatusHeader : public QWidget
 {
   Q_OBJECT
 public:
-  explicit HeroBanner(QWidget *parent = nullptr);
+  explicit StatusHeader(QWidget *parent = nullptr);
   void setState(deskflow::core::ConnectionState state);
   QSize sizeHint() const override;
   QSize minimumSizeHint() const override;
 
 protected:
   void paintEvent(QPaintEvent *event) override;
-  void showEvent(QShowEvent *event) override;
-  void hideEvent(QHideEvent *event) override;
 
 private:
   deskflow::core::ConnectionState m_state = deskflow::core::ConnectionState::Disconnected;
-  QElapsedTimer m_clock;
-  QTimer m_timer;
 };
