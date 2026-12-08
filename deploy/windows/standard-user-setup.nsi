@@ -12,11 +12,11 @@ InstallDir "$LOCALAPPDATA\Programs\Mono Sync"
 SetCompressor /SOLID lzma
 CRCCheck force
 
-VIProductVersion "0.2.13.0"
+VIProductVersion "0.2.14.0"
 VIAddVersionKey "ProductName" "Mono Sync"
 VIAddVersionKey "FileDescription" "Mono Sync per-user setup"
-VIAddVersionKey "ProductVersion" "0.2.13"
-VIAddVersionKey "FileVersion" "0.2.13"
+VIAddVersionKey "ProductVersion" "0.2.14"
+VIAddVersionKey "FileVersion" "0.2.14"
 VIAddVersionKey "LegalCopyright" "Mono Sync contributors"
 
 !define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Mono Sync"
@@ -76,7 +76,7 @@ preflight_done:
   CreateShortcut "$SENDTO\Mono Sync.lnk" "$INSTDIR\monosync.exe"
 
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "Mono Sync"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "0.2.13"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "0.2.14"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "Mono Sync"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\monosync.exe"
