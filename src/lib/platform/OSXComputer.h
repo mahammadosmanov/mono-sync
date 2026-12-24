@@ -19,9 +19,11 @@
 #include <mach/mach_interface.h>
 #include <mach/mach_port.h>
 
+#include <atomic>
 #include <bitset>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <thread>
 #include <vector>
 
@@ -250,7 +252,9 @@ private:
   using MouseButtonEventMapType = std::map<uint16_t, CGEventType>;
   std::vector<MouseButtonEventMapType> MouseButtonEventMap;
 
-  bool m_cursorHidden;
+  // the cursor is also shown from the event tap thread
+  std::mutex m_cursorMutex;
+  std::atomic<bool> m_cursorHidden;
 
   // keyboard stuff
   OSXKeyState *m_keyState;
