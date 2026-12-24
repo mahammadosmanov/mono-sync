@@ -29,6 +29,7 @@
 #include "platform/OSXClipboard.h"
 #include "platform/OSXEventQueueBuffer.h"
 #include "platform/OSXKeyState.h"
+#include "platform/OSXLocalInput.h"
 #include "platform/OSXMediaKeySupport.h"
 #include "platform/OSXPasteboardPeeker.h"
 #include "platform/OSXScreenSaver.h"
@@ -645,6 +646,8 @@ void OSXComputer::fakeMouseWheel(ScrollDelta delta) const
 
 void OSXComputer::showCursor()
 {
+  std::scoped_lock lock(m_cursorMutex);
+
   // CGDisplayHideCursor/CGDisplayShowCursor are reference counted per process, so an
   // unbalanced extra hide (e.g. leave() while already left) would keep the cursor
   // invisible after the next show. Only toggle on an actual state change.
@@ -677,6 +680,8 @@ void OSXComputer::showCursor()
 
 void OSXComputer::hideCursor()
 {
+  std::scoped_lock lock(m_cursorMutex);
+
   if (m_cursorHidden) {
     return;
   }
@@ -1669,19 +1674,18 @@ bool OSXComputer::HotKeyItem::operator<(const HotKeyItem &x) const
 CGEventRef
 OSXComputer::handleCGInputEventSecondary(CGEventTapProxy proxy, CGEventType type, CGEventRef event, void *refcon)
 {
-  // this fix is really screwing with the correct show/hide behavior. it
-  // should be tested better before reintroducing.
-  return event;
+  auto *computer = static_cast<OSXComputer *>(refcon);
 
-  OSXComputer *computer = (OSXComputer *)refcon;
-  if (computer->m_cursorHidden && type == kCGEventMouseMoved) {
+  if (type == kCGEventTapDisabledByTimeout) {
+    CGEventTapEnable(computer->m_eventTapPort, true);
+    return event;
+  }
 
-    CGPoint pos = CGEventGetLocation(event);
-    if (pos.x != computer->m_xCenter || pos.y != computer->m_yCenter) {
-
-      LOG_DEBUG("show cursor on secondary, type=%d pos=%d,%d", type, pos.x, pos.y);
-      computer->showCursor();
-    }
+  // ignore the events we inject for the server, otherwise the cursor would
+  // reappear when it is centered on leave.
+  if (computer->m_cursorHidden && isLocalMouseEvent(type, event)) {
+    LOG_DEBUG("local mouse used, showing cursor on secondary");
+    computer->showCursor();
   }
   return event;
 }
